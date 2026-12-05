@@ -11,7 +11,7 @@ name: Automatisk merge av Dependabot
 # Actions merges med GITHUB_TOKEN: en merge med det starter ikke publiseringen, men oppdaterte actions endrer ikke
 # innholdet på siden og tas i bruk ved neste publisering.
 #
-# npm merges med et token fra GitHub-appen «HPGT Web Dependabot», så merge starter publiseringen. Med
+# npm merges med et token fra GitHub-appen «HPGT Automation», så merge starter publiseringen. Med
 # pull_request_target får jobben de vanlige secretene, ikke Dependabot-secretene, så nøkkelen APP_PRIVATE_KEY ligger i
 # miljøet «automerge» (bare main). Client ID står i repovariabelen APP_CLIENT_ID (ikke hemmelig). Så lenge den
 # mangler, merges npm manuelt.
