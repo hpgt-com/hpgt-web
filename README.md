@@ -17,7 +17,7 @@ npm run check:site           # etter bygging: interne lenker, og tilgjengelighet
 npm run check:budget         # etter bygging: ytelsesbudsjett per side
 npm run test:e2e             # etter bygging: ende-til-ende-tester i Chromium med hodene fra produksjon
 node scripts/serve-dist.mjs  # etter bygging: serverer dist/ lokalt som Cloudflare (hoder, videresendinger, 404, /api/*)
-npm run icons                # lager favicon.ico og apple-touch-icon.png fra logoen (når logoen endres)
+npm run icons                # lager favicon.ico og apple-touch-icon.png fra symbolet (når logoen endres)
 ```
 
 | Mappe | Innhold |
@@ -63,6 +63,20 @@ Gamle sideadresser fra WordPress og tidligere adresser på siden står i `src/li
 Cloudflare, så søkemotorene flytter treffene til den nye adressen. Merker, forfattere, sidetall og `/wp-login.php` fra
 WordPress gir 404.
 Designets egne filer (logo, skript) ligger i `public/assets/`.
+
+**Logoen** er laget fra originalen i Illustrator (`hpgk.ai`, 2011), uten bakgrunn. Filene i `public/assets/img/`, og
+på `https://hpgt.com/assets/img/…` for bruk andre steder (GitHub, Google, statussiden):
+
+| Fil | Til |
+|---|---|
+| `hpgt-logo.svg` | Vektor, for trykk og videre bearbeiding |
+| `hpgt-logo-2048.png` | Stor PNG uten bakgrunn, beskåret tett |
+| `hpgt-logo.png` | 512 × 512, kvadratisk og uten bakgrunn: strukturerte data, statussiden, profilbilder |
+| `hpgt-logo-dark.svg`, `-dark-2048.png`, `-dark.png` | Samme, med hvit ring og tekst for mørk bakgrunn |
+| `hpgt-icon.svg`, `hpgt-icon.png` | Symbolet uten tekst (ring, vinge og pilot), som er lesbart i små størrelser |
+| `hpgt-icon-72.png`, `hpgt-icon-dark-72.png` | Symbolet i toppen av siden (36 px, dobbel oppløsning). Den mørke brukes i mørk visning |
+
+`favicon.ico` og `apple-touch-icon.png` lages fra `hpgt-icon.png` med `npm run icons`.
 
 **Bildene tilpasses automatisk** ([beslutning 0008](docs/decisions/0008-image-sizes-in-build.md)). Redaktøren laster
 opp ett bilde, og bygget gjør resten: mindre utgaver i WebP (`srcset`), og i teksten kan alle bilder forstørres ved

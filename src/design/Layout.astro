@@ -38,7 +38,8 @@ const isActive = (u: string) => !isExternal(u) && (section ? u === section.url :
   <header class="top">
     <div class="wrap top__in">
       <a class="brand" href={url(lang === "en" ? "/en/" : "/")}>
-        <img src={url("/assets/img/hpgt-logo.png")} alt="" width="36" height="36" />
+        <img class="brand__logo" src={url("/assets/img/hpgt-icon-72.png")} alt="" width="36" height="36" />
+        <img class="brand__logo brand__logo--dark" src={url("/assets/img/hpgt-icon-dark-72.png")} alt="" width="36" height="36" />
         <span><b>HPGT</b><small>Harstad Hang og Paragliderklubb</small></span>
       </a>
       <a class="search-button" href={url(lang === "en" ? "/en/search/" : "/sok/")} aria-label={t.search} title={t.search}><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="2" /><path d="M15.5 15.5 21 21" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" /></svg></a>

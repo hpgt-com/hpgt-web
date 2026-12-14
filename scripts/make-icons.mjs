@@ -1,4 +1,4 @@
-// Lager favicon.ico (16, 32 og 48 px) og apple-touch-icon.png (180 px, hvit bakgrunn) fra logoen.
+// Lager favicon.ico (16, 32 og 48 px) og apple-touch-icon.png (180 px, hvit bakgrunn) fra symbolet i logoen (hpgt-icon.png).
 // Kjøres for hånd når logoen endres; filene ligger i public/.
 //
 //   npm run icons
@@ -6,7 +6,7 @@ import sharp from "sharp";
 import { writeFile } from "node:fs/promises";
 import { fileURLToPath } from "node:url";
 
-const LOGO = fileURLToPath(new URL("../public/assets/img/hpgt-logo.png", import.meta.url));
+const LOGO = fileURLToPath(new URL("../public/assets/img/hpgt-icon.png", import.meta.url));
 const OUT = fileURLToPath(new URL("../public/", import.meta.url));
 
 // ICO med PNG-bilder inni (støttes av alle nettlesere): 6 bytes hode, 16 bytes per bilde, så bildene.
