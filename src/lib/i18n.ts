@@ -40,7 +40,7 @@ const MENU_EN: Record<string, string> = {
   "FLARM/FANET RadioID-register": "FLARM/FANET RadioID register", "Flysteder (kart)": "Flying sites (map)",
   "Om klubben": "About the club", "For piloter": "For pilots", "Fly med oss": "Fly with us", "Vær og lenker": "Weather and links", "Flystripa": "Airstrip", "Mørkeflyging": "Night flying",
   "Oversikt": "Overview", "Alle kurs": "All courses", "Styret og roller": "Board and roles", "Møter og referater": "Meetings and minutes",
-  "Økonomisk støtte": "Financial support", "Konkurranser": "Competitions", "Skriv på siden": "Write for the site", "Prøv redaktøren": "Try the editor",
+  "Økonomisk støtte": "Financial support", "Konkurranser": "Competitions", "Skriv på siden": "Write for the site", "Logo": "Logo", "Prøv redaktøren": "Try the editor",
 };
 export const menuLabel = (lang: Lang, label: string) => (lang === "en" ? MENU_EN[label] ?? label : label);
 

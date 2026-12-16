@@ -14,7 +14,7 @@ import { fileURLToPath } from "node:url";
 import { chromium } from "playwright";
 
 const PAGES = ["/", "/en/", "/kurs/", "/kurs/paragliding-pp2/", "/tandem/", "/nytt/", "/arrangementer/", "/for-piloter/",
-  "/for-piloter/vaer/", "/for-piloter/radioid/", "/klubben/styret/", "/klubben/konkurranser/2019/", "/sok/", "/404/", "/hpgt-com-har-fatt-en-makeover/", "/meld-feil/", "/personvern/", "/en/news/", "/en/events/", "/en/hpgt-com-har-fatt-en-makeover/"];
+  "/for-piloter/vaer/", "/for-piloter/radioid/", "/klubben/styret/", "/klubben/logo/", "/klubben/konkurranser/2019/", "/sok/", "/404/", "/hpgt-com-har-fatt-en-makeover/", "/meld-feil/", "/personvern/", "/en/news/", "/en/events/", "/en/hpgt-com-har-fatt-en-makeover/"];
 const BLOCKING = new Set(["serious", "critical"]);
 const DIST = fileURLToPath(new URL("../dist/", import.meta.url));
 const TYPES = { ".html": "text/html; charset=utf-8", ".css": "text/css", ".js": "text/javascript", ".json": "application/json",

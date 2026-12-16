@@ -48,7 +48,7 @@ const pageSchema = z.object({
   permalink,
   lead: z.string().optional(),
   image: z.string().optional(),
-  template: z.enum(["standard", "kontakt", "radioid", "kurs", "seksjon", "bidra", "konkurranser"]).default("standard"),
+  template: z.enum(["standard", "kontakt", "radioid", "kurs", "seksjon", "bidra", "konkurranser", "logo"]).default("standard"),
   // Konkurransesider (src/content/pages/konkurranser/ÅR.md): år og vinnere vises i oversikten på /klubben/konkurranser/
   year: z.preprocess(empty, z.coerce.number().optional()),
   winnerPhoto: z.preprocess(empty, z.string().optional()),
