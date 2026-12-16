@@ -1,0 +1,18 @@
+---
+title: "Foto- og videokonkurransen er tilbake i 2027"
+date: "2026-12-18T12:00:00"
+categories: ["Konkurranser"]
+author: "Kristoffer"
+image: "/media/competitions/2019/entries/hadseløya.jpg"
+lead: "Neste år arrangerer klubben foto- og videokonkurransen igjen. Bilder og videoer fra hele 2027 kan være med, så ha kameraet klart fra nyttår."
+draft: true
+---
+Det er en stund siden sist, men nå er foto- og videokonkurransen tilbake. Fang flyturene, startene, landingene, turen opp og stemningen på bakken med kamera, mobil eller drone.
+
+Bidragene må være tatt i 2027, fra og med 1. januar, så lad batteriene i romjula. Vinnerne kåres på julebordet i november.
+
+Regler, kategorier, premier og hvordan du sender inn kommer i januar. Til da kan du se hva som vant sist på [Konkurranser](/klubben/konkurranser/).
+
+![Paraglider over fjellryggene med havet og øyene i bakgrunnen](/media/competitions/2019/entries/hadseløya.jpg)
+
+*Vinnerbildet i fotokonkurransen 2019, tatt av Robin Larsen.*
