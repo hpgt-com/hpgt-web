@@ -1,0 +1,17 @@
+/* Logosiden: kort med forhåndsvisning og nedlastingslenker (LogoDownloads.astro). */
+.logo-all { margin: 8px 0 24px; }
+.logo-group h2 { margin-top: 32px; }
+.logo-grid { list-style: none; margin: 12px 0 0; padding: 0; display: grid; gap: 16px; grid-template-columns: repeat(auto-fill, minmax(min(100%, 160px), 1fr)); }
+.logo-card { display: flex; flex-direction: column; border: 1px solid var(--line); background: var(--surface); }
+/* Lys flate med rutemønster, så det synes at logoen ikke har bakgrunn */
+.logo-card__preview { display: grid; place-items: center; aspect-ratio: 1; padding: 18px;
+  background: #fff repeating-conic-gradient(#eef2f6 0 25%, #fff 0 50%) 0 0 / 16px 16px; }
+.logo-card__preview--dark { background: #0b131d repeating-conic-gradient(#131f2c 0 25%, #0b131d 0 50%) 0 0 / 16px 16px; }
+.logo-card__preview img { width: 100%; height: 100%; max-width: 180px; object-fit: contain; margin: 0; }
+.logo-card__text { display: flex; flex-direction: column; gap: 6px; padding: 12px 14px 14px; flex: 1; }
+.logo-card__text h3 { margin: 0; font-size: 1rem; }
+.logo-card__text p { margin: 0; font-size: .88rem; color: var(--muted); }
+.logo-card__files { display: flex; flex-wrap: wrap; gap: 6px; margin-top: auto !important; padding-top: 8px; }
+.logo-card__files a { font: 600 .72rem/1 var(--mono); letter-spacing: .06em; padding: 7px 9px; border: 1.5px solid var(--line); border-radius: 4px; color: var(--text); text-decoration: none; }
+.logo-card__files a:hover, .logo-card__files a:focus-visible { border-color: var(--sky-ink); }
+@media (max-width: 480px) { .logo-card__preview { padding: 10px; } .logo-card__text { padding: 10px; } .logo-card__files a { padding: 6px 7px; } }

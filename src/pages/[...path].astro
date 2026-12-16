@@ -7,6 +7,7 @@ import Board from "../components/Board.astro";
 import RadioId from "../components/RadioId.astro";
 import RadioIdForm from "../components/RadioIdForm.astro";
 import Attachments from "../components/Attachments.astro";
+import LogoDownloads from "../components/LogoDownloads.astro";
 import EventBox from "../components/EventBox.astro";
 import UpcomingCourses from "../components/UpcomingCourses.astro";
 import SectionOverview from "../components/SectionOverview.astro";
@@ -53,6 +54,7 @@ const back = type === "course" ? { label: "Kurs", url: url("/kurs/") } : isEvent
     {d.template === "radioid" && <RadioId />}
     {d.template === "bidra" && <p><a class="btn" href={site.cms}>Logg inn i Pages CMS <Arrow /></a></p>}
     {d.template === "konkurranser" && <CompetitionOverview />}
+    {d.template === "logo" && <LogoDownloads />}
     <Content />
     {d.template === "kurs" && <CourseOverview />}
     {d.template === "seksjon" && <SectionOverview />}

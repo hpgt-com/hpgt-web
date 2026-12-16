@@ -1,0 +1,51 @@
+---
+// Logosiden (/klubben/logo/): alle variantene av logoen, med forhåndsvisning og nedlasting.
+// Filene ligger i public/assets/logo/, forhåndsvisningene (360 px WebP) i public/assets/logo/preview/.
+import { url } from "../lib/site";
+import "./logo.css";
+const base = "/assets/logo/";
+type Variant = { id: string; title: string; use: string; dark?: boolean; svg?: boolean; small?: boolean };
+const groups: { title: string; variants: Variant[] }[] = [
+  { title: "Logoen", variants: [
+    { id: "hpgt-logo", title: "Farger", use: "Standard. Nettsider, trykk og dokumenter på lys bakgrunn.", svg: true },
+    { id: "hpgt-logo-dark", title: "Farger, mørk bakgrunn", use: "Hvit ring og tekst. Mørke bilder, klær og plakater.", dark: true, svg: true },
+  ] },
+  { title: "Gråtoner og én farge", variants: [
+    { id: "hpgt-logo-grey", title: "Gråtoner", use: "Trykk i svart-hvitt, som aviser og kopier.", svg: true },
+    { id: "hpgt-logo-grey-dark", title: "Gråtoner, mørk bakgrunn", use: "Som gråtoner, med hvit ring og tekst.", dark: true, svg: true },
+    { id: "hpgt-logo-black", title: "Svart", use: "Bare svart. Klistremerker, stempel og trykk i én farge.", svg: true },
+    { id: "hpgt-logo-white", title: "Hvit (negativ)", use: "Bare hvit. Gravering, brodering og trykk på mørkt tekstil.", dark: true, svg: true },
+  ] },
+  { title: "Symbolet", variants: [
+    { id: "hpgt-icon", title: "Symbol", use: "Uten tekst. Små flater som ikoner og app-symboler.", svg: true },
+    { id: "hpgt-icon-dark", title: "Symbol, mørk bakgrunn", use: "Uten tekst, med hvit ring.", dark: true, svg: true },
+    { id: "hpgt-logo-square-white", title: "Profilbilde", use: "Kvadratisk med hvit bakgrunn, 1024 px. Facebook, GitHub og Google.", small: true },
+  ] },
+];
+const png = (v: Variant) => v.small ? `${v.id.replace("-square-white", "-square-white-1024")}.png` : `${v.id}-2048.png`;
+---
+<p>Alle filene er uten bakgrunn, unntatt profilbildet. <strong>SVG</strong> er vektor og kan skaleres fritt: bruk den til trykk og når logoen skal bearbeides. <strong>PNG</strong> er bilde, og passer i dokumenter, presentasjoner og på nett.</p>
+<p class="logo-all"><a class="btn" href={url(base + "hpgt-logo.zip")} download>Last ned alle (zip, 3 MB)</a></p>
+{groups.map((g) => (
+  <section class="logo-group">
+    <h2>{g.title}</h2>
+    <ul class="logo-grid">
+      {g.variants.map((v) => (
+        <li class="logo-card">
+          <div class:list={["logo-card__preview", { "logo-card__preview--dark": v.dark }]}>
+            <img src={url(`${base}preview/${v.id}.webp`)} alt="" width="180" height="180" loading="lazy" decoding="async" />
+          </div>
+          <div class="logo-card__text">
+            <h3>{v.title}</h3>
+            <p>{v.use}</p>
+            <p class="logo-card__files">
+              {v.svg && <a href={url(base + v.id + ".svg")} download>SVG</a>}
+              <a href={url(base + png(v))} download>{v.small ? "PNG 1024" : "PNG 2048"}</a>
+              {!v.small && <a href={url(base + v.id + ".png")} download>PNG 512</a>}
+            </p>
+          </div>
+        </li>
+      ))}
+    </ul>
+  </section>
+))}

@@ -64,16 +64,18 @@ Cloudflare, så søkemotorene flytter treffene til den nye adressen. Merker, for
 WordPress gir 404.
 Designets egne filer (logo, skript) ligger i `public/assets/`.
 
-**Logoen** er laget fra originalen i Illustrator (`hpgk.ai`, 2011), uten bakgrunn. Filene i `public/assets/img/`, og
-på `https://hpgt.com/assets/img/…` for bruk andre steder (GitHub, Google, statussiden):
+**Logoen** er laget fra originalen i Illustrator (`hpgk.ai`, 2011), uten bakgrunn. Alle variantene (farger, gråtoner,
+svart, hvit og symbolet, hver som SVG, PNG 2048 og PNG 512) kan lastes ned fra logosiden
+[`/klubben/logo/`](https://hpgt.com/klubben/logo/). Filene ligger i `public/assets/logo/`, med forhåndsvisningene
+(360 px WebP) i `preview/` og alt samlet i `hpgt-logo.zip`. Siden er `src/content/pages/logo.md` med malen `logo`
+(`src/components/LogoDownloads.astro`). Lages en ny variant, legges den inn i komponenten, i `preview/` og i zip-filen.
+
+Filene nettstedet selv bruker, ligger i `public/assets/img/`:
 
 | Fil | Til |
 |---|---|
-| `hpgt-logo.svg` | Vektor, for trykk og videre bearbeiding |
-| `hpgt-logo-2048.png` | Stor PNG uten bakgrunn, beskåret tett |
-| `hpgt-logo.png` | 512 × 512, kvadratisk og uten bakgrunn: strukturerte data, statussiden, profilbilder |
-| `hpgt-logo-dark.svg`, `-dark-2048.png`, `-dark.png` | Samme, med hvit ring og tekst for mørk bakgrunn |
-| `hpgt-icon.svg`, `hpgt-icon.png` | Symbolet uten tekst (ring, vinge og pilot), som er lesbart i små størrelser |
+| `hpgt-logo.png` | 512 × 512, kvadratisk og uten bakgrunn: strukturerte data og statussiden |
+| `hpgt-icon.png` | Symbolet uten tekst (ring, vinge og pilot), som er lesbart i små størrelser: favicon |
 | `hpgt-icon-72.png`, `hpgt-icon-dark-72.png` | Symbolet i toppen av siden (36 px, dobbel oppløsning). Den mørke brukes i mørk visning |
 
 `favicon.ico` og `apple-touch-icon.png` lages fra `hpgt-icon.png` med `npm run icons`.
