@@ -67,8 +67,8 @@ Designets egne filer (logo, skript) ligger i `public/assets/`.
 **Logoen** er laget fra originalen i Illustrator (`hpgk.ai`, 2011), uten bakgrunn. Alle variantene (farger, gråtoner,
 svart, hvit og symbolet, hver som SVG, PNG 2048 og PNG 512) kan lastes ned fra logosiden
 [`/klubben/logo/`](https://hpgt.com/klubben/logo/). Filene ligger i `public/assets/logo/`, med forhåndsvisningene
-(360 px WebP) i `preview/` og alt samlet i `hpgt-logo.zip`. Siden er `src/content/pages/logo.md` med malen `logo`
-(`src/components/LogoDownloads.astro`). Lages en ny variant, legges den inn i komponenten, i `preview/` og i zip-filen.
+(360 px WebP) i `thumbs/` og alt samlet i `hpgt-logo.zip`. Siden er `src/content/pages/logo.md` med malen `logo`
+(`src/components/LogoDownloads.astro`). Lages en ny variant, legges den inn i komponenten, i `thumbs/` og i zip-filen.
 
 Filene nettstedet selv bruker, ligger i `public/assets/img/`:
 

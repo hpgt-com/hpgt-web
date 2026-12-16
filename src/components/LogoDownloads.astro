@@ -1,6 +1,6 @@
 ---
 // Logosiden (/klubben/logo/): alle variantene av logoen, med forhåndsvisning og nedlasting.
-// Filene ligger i public/assets/logo/, forhåndsvisningene (360 px WebP) i public/assets/logo/preview/.
+// Filene ligger i public/assets/logo/, forhåndsvisningene (360 px WebP) i public/assets/logo/thumbs/.
 import { url } from "../lib/site";
 import "./logo.css";
 const base = "/assets/logo/";
@@ -33,7 +33,7 @@ const png = (v: Variant) => v.small ? `${v.id.replace("-square-white", "-square-
       {g.variants.map((v) => (
         <li class="logo-card">
           <div class:list={["logo-card__preview", { "logo-card__preview--dark": v.dark }]}>
-            <img src={url(`${base}preview/${v.id}.webp`)} alt="" width="180" height="180" loading="lazy" decoding="async" />
+            <img src={url(`${base}thumbs/${v.id}.webp`)} alt="" width="180" height="180" loading="lazy" decoding="async" />
           </div>
           <div class="logo-card__text">
             <h3>{v.title}</h3>
