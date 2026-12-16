@@ -47,6 +47,7 @@ glemt.
 | Google Workspace | E-post på @hpgt.com (MX, SPF, DKIM og DMARC ligger i Cloudflare DNS) | Administratoren av Workspace |
 | platform.claude.com (Anthropic) | Oversettelse til engelsk, betalt med forhåndskjøpt kreditt | Administratorene av organisasjonen |
 | GoatCounter | Besøksstatistikk og klikkhendelser for hpgt.com (`hpgt-web`) og flysteder (`hpgt-flysteder`), én konto med to nettsteder | Brukerne av kontoen (Settings → Users) |
+| Meta Business-kontoen til HPGT (business.facebook.com) | Eier Facebook-siden HPGT, appen «HPGT hpgt.com» og systembrukeren som legger ut innlegg fra nettstedet (se [Facebook-siden](#facebook-siden)) | Administratorene av Business-kontoen |
 | Pages CMS (app.pagescms.org) | Editoren. Administratorer logger inn med GitHub, redaktører med e-post | Administratorer inviterer redaktører |
 
 Når noen går ut av styret: fjern dem fra hver konto over, og sjekk at minst to personer fortsatt har eiertilgang til
@@ -71,10 +72,12 @@ godkjennerne i miljøene i de private repoene (`form-submissions` og `operations
 | `ANTHROPIC_ORGANIZATION_ID`, `ANTHROPIC_FEDERATION_RULE_ID`, `ANTHROPIC_SERVICE_ACCOUNT_ID`, `ANTHROPIC_WORKSPACE_ID` | GitHub `hpgt-web` → Environments → `translation` | Variabler | Hvilken federation-regel og tjenestekonto innloggingen bruker. Ingen nøkkel er lagret | Aldri |
 | `APP_CLIENT_ID` | GitHub `hpgt-web` → Settings → Secrets and variables → Actions → Variables | Variabel | Client ID til klubbens felles GitHub-app «HPGT Automation» (før «HPGT Web Dependabot»), som her slår på automatisk merge av npm-oppdateringer fra Dependabot, så merge starter publiseringen. Ikke hemmelig. Mangler den, merges npm manuelt | Aldri |
 | `APP_PRIVATE_KEY` | GitHub `hpgt-web` → Environments → `automerge` | Hemmelighet | Den private nøkkelen til appen (.pem). Arbeidsflyten lager et token for én time med den | Hvis den kan ha lekket |
+| `FACEBOOK_PAGE_ID` | GitHub `hpgt-web` → Environments → `facebook` | Variabel | ID-en til Facebook-siden HPGT | Aldri |
+| `FACEBOOK_PAGE_TOKEN` | Samme miljø | Hemmelighet | Sidetoken for systembrukeren i Meta Business. Kan bare legge ut på og lese innleggene til siden. Utløper ikke | Hvis det kan ha lekket, eller systembrukeren byttes |
 | Tokenet for Cloudflare Web Analytics | `src/data/site.json` → `webAnalytics` | I Git (offentlig) | Anonym besøksstatistikk. Tom = av | – |
 | Adressen til GoatCounter | `src/data/site.json` → `goatcounter` | I Git (offentlig) | Anonym besøksstatistikk og klikkhendelser (`hpgt-web.goatcounter.com`, samme GoatCounter-konto som flysteder). Tom = av | – |
 
-Alle miljøene (`production`, `translation` og `automerge`) er begrenset til grenen `main`.
+Alle miljøene (`production`, `translation`, `automerge` og `facebook`) er begrenset til grenen `main`.
 
 **Utløpsdatoene** for alle tokens og nøkler i klubben (og domenet) ligger i det private repoet
 [hpgt-com/operations](https://github.com/hpgt-com/operations) (`expiry.json`), ikke her: en ukentlig sjekk der oppretter
@@ -93,9 +96,41 @@ en sak før noe utløper. Oppdater datoen der hver gang et token eller en nøkke
    Nytt, i søket eller i nettstedskartet, og de har `noindex`. Adressen er ikke hemmelig: alle med lenken kan lese det.
 2. Når det er klart: fjern krysset og lagre. Innlegget publiseres da på sin vanlige adresse, og utkastadressen
    forsvinner.
-3. Publiserte innlegg har en **Kopier lenke**-knapp nederst. Den kopierer adressen til innlegget, som limes inn i et
+3. Med **Legg ut på Facebook-siden til HPGT** på legges innlegget ut på klubbens Facebook-side noen minutter etter
+   publisering, som siden (se [Facebook-siden](#facebook-siden)).
+4. Publiserte innlegg har en **Kopier lenke**-knapp nederst. Den kopierer adressen til innlegget, som limes inn i et
    nytt innlegg i klubbens Facebook-gruppe (Facebook henter bildet og tittelen). Facebook lar ikke apper publisere i
-   grupper, og delingsvinduet kan ofte ikke dele til en gruppe, så dette gjøres for hånd.
+   grupper, og delingsvinduet kan ofte ikke dele til en gruppe, så dette gjøres for hånd. Er innlegget lagt ut på
+   Facebook-siden, kan en administrator av siden i stedet dele det derfra: Del → Gruppe, som HPGT.
+
+### Facebook-siden
+
+Jobben `facebook` i «Bygg og publiser» legger ut innlegg som har **Legg ut på Facebook-siden til HPGT** på
+(`scripts/facebook/post.mjs`, [0011](decisions/0011-facebook-page-posts.md)). Bare publiserte innlegg datert de siste
+14 dagene, høyst tre per kjøring. Innlegget får tittel, ingress og adressen, og Facebook henter bildet fra siden.
+Adressen i teksten er det jobben bruker for å se hva som er lagt ut: slettes et innlegg på Facebook innen 14 dager,
+legges det ut igjen ved neste publisering. Fjern haken i Pages CMS først. Uten `FACEBOOK_PAGE_ID` og
+`FACEBOOK_PAGE_TOKEN` viser jobben bare hva den ville lagt ut.
+
+**Sette det opp (én gang), i Meta Business-kontoen som eier siden:**
+1. developers.facebook.com → My Apps → Create App → typen **Business**, knyttet til Business-kontoen til HPGT. Navn
+   f.eks. «HPGT hpgt.com». Legg til produktet for Pages API.
+2. business.facebook.com → Settings → Users → **System users** → Add: en systembruker med rollen Employee.
+3. Gi systembrukeren tilgang til siden HPGT (Assign assets → Pages → «Create content») og til appen.
+4. Generate new token for systembrukeren: velg appen, utløp **Never**, og tillatelsene `pages_manage_posts`,
+   `pages_read_engagement` og `pages_show_list`.
+5. Hent sidetokenet: `GET https://graph.facebook.com/v24.0/me/accounts` med systembrukerens token. Svaret har
+   `id` (side-ID-en) og `access_token` (sidetokenet) for HPGT. Gjør dette på din egen maskin; lim aldri tokenet inn i
+   en sak, en chat eller en fil i repoet.
+6. GitHub `hpgt-web` → Settings → Environments → New environment `facebook`, begrenset til `main`. Legg inn variabelen
+   `FACEBOOK_PAGE_ID` og hemmeligheten `FACEBOOK_PAGE_TOKEN`.
+7. Test: lag et innlegg med haken på og sjekk loggen til jobben `facebook` og Facebook-siden.
+
+Meta kan be om at virksomheten (klubben) verifiseres før appen får bruke tillatelsene. Så lenge bare klubbens egne
+roller bruker appen, trengs ikke full App Review.
+
+**Graph API-versjonen** står i `scripts/facebook/post.mjs` (`GRAPH`). Meta støtter hver versjon i omtrent to år; bytt
+til en nyere i en pull request før den går ut (Meta sender e-post til utviklerne av appen).
 
 ### Fornye Cloudflare-tokenet (årlig)
 1. Cloudflare → Workers & Pages → `hpgt-web` → Settings → Builds → **Create token**. Navn:
@@ -231,6 +266,7 @@ Regelsettet, også unntaket for Pages CMS-appen, står i `github.json` i `hpgt-c
 | `build` stopper på `check-media` | En fil i `public/media/` som ikke er et bilde eller en PDF | Fjern den, eller erstatt den med et bilde eller en PDF |
 | `publish` stopper på «Sett inn skjemaenes ID-er» | En variabel i `production` mangler eller har feil format | Rett variabelen og kjør på nytt |
 | `translate` advarer om innloggingen | Anthropic-federation, kreditten eller ID-ene | Nettstedet publiseres likevel, med de forrige oversettelsene. Sjekk platform.claude.com |
+| `facebook` feiler, og saken «Facebook: innlegg ble ikke lagt ut på Facebook-siden» opprettes | Sidetokenet er ugyldig (systembrukeren eller appen er endret), Graph API-versjonen er utgått, eller innlegget svarte ikke med 200 | Nettstedet er publisert. Se loggen. Lag et nytt sidetoken (se [Facebook-siden](#facebook-siden)), eller kjør «Bygg og publiser» på nytt. Det som alt er lagt ut, hoppes over |
 | Et skjema (RadioID eller «Meld feil») svarer «Noe gikk galt hos oss» | Appnøkkelen, installasjonen av appen eller ID-ene | Sjekk at appen er installert på `form-submissions` og at nøkkelen i Cloudflare er riktig |
 
 ## Domenet
