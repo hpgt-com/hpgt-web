@@ -4,12 +4,12 @@ date: "2026-12-18T12:00:00"
 categories: ["Konkurranser"]
 author: "Kristoffer"
 image: "/media/competitions/2019/entries/hadseløya.jpg"
-lead: "Neste år arrangerer klubben foto- og videokonkurransen igjen. Bilder og videoer fra hele 2027 kan være med, så ha kameraet klart fra nyttår."
+lead: "Neste år arrangerer klubben foto- og videokonkurransen igjen. Bilder og videoer tatt i 2027 kan være med, så ha kameraet klart fra nyttår."
 draft: true
 ---
 Det er en stund siden sist, men nå er foto- og videokonkurransen tilbake. Fang flyturene, startene, landingene, turen opp og stemningen på bakken med kamera, mobil eller drone.
 
-Konkurransen starter 1. januar 2027, og bilder og videoer tatt fra og med den dagen kan være med. Lad batteriene i romjula! Vinnerne kåres i november eller desember 2027.
+Konkurransen varer fra januar til oktober 2027, og alle bidrag må være tatt eller laget i 2027. Lad batteriene i romjula! Vinnerne kåres i november eller desember 2027.
 
 Mer info rundt konkurransen blir publisert i egen post på nyåret.
 
