@@ -9,6 +9,9 @@ const t = T[lang];
 const { title, lead, image, meta, categories, back, headings = [] } = Astro.props;
 // Innholdsfortegnelse bare når teksten har minst tre overskrifter
 const toc = headings.filter((h: { depth: number }) => h.depth <= 3).length >= 3;
+// Stor bokstav med tegn over seg (Å, É, Ä …): stikker opp over linjeboksen og trenger luft mot metalinja.
+// Æ og Ø har ingenting over seg og deles ikke opp av NFD.
+const accent = /\p{Lu}[\u0300-\u0314\u031A]/u.test(String(title ?? "").normalize("NFD"));
 ---
 <article class:list={["wrap article", { "article--toc": toc }]}>
   {toc && <TableOfContents headings={headings} />}
@@ -16,7 +19,7 @@ const toc = headings.filter((h: { depth: number }) => h.depth <= 3).length >= 3;
     <nav class="crumbs" aria-label={t.breadcrumb}><a href={url(lang === "en" ? "/en/" : "/")}>{t.home}</a>{back && <><span>/</span><a href={back.url}>{back.label}</a></>}</nav>
     <SectionMenu />
     {meta && <p class="post__meta">{categories?.map((k) => <><a class="cat" data-cat={slug(k)} href={localPath(lang, `/nytt/kategori/${slug(k)}/`)}>{categoryName(lang, k)}</a> · </>)}{meta}</p>}
-    <h1 class="h1">{title}</h1>
+    <h1 class:list={["h1", { "h1--accent": accent }]}>{title}</h1>
     {lead && <p class="lead">{lead}</p>}
     {image && <Img class="article__img" src={image} sizes="(min-width: 820px) 760px, 100vw" />}
     {toc && <TableOfContents headings={headings} mobile />}
