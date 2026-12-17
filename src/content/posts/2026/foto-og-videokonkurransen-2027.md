@@ -9,7 +9,7 @@ draft: true
 ---
 Det er en stund siden sist, men nå er foto- og videokonkurransen tilbake. Fang flyturene, startene, landingene, turen opp og stemningen på bakken med kamera, mobil eller drone.
 
-Konkurransen varer fra januar til oktober 2027, og alle bidrag må være tatt eller laget i 2027. Lad batteriene i romjula! Vinnerne kåres i november eller desember 2027.
+Konkurransen varer fra januar til oktober 2027, og alle bilder og alt videoopptak i bidragene må være tatt i 2027. Lad batteriene i romjula! Vinnerne kåres i november eller desember 2027.
 
 Mer info rundt konkurransen blir publisert i egen post på nyåret.
 
