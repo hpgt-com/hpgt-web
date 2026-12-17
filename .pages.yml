@@ -69,6 +69,7 @@ content:
           - { name: online, label: Lenke til nettmøte, type: string, description: "Teams/Zoom/Meet-lenke hvis man kan delta digitalt." }
           - { name: organizer, label: "Arrangør (la stå tom hvis det er HPGT)", type: string, description: "F.eks. «Narvik Paragliderklubb» eller «NLF». Vises som «Arrangeres av …»." }
           - { name: signup, label: Lenke til påmelding, type: string, description: "Skjema, Min idrett eller lignende. Knappen skjules når arrangementet er over." }
+      - { name: facebook, label: "Legg ut på Facebook-siden til HPGT", type: boolean, default: false, description: "Med hake: innlegget legges automatisk ut på klubbens Facebook-side, som HPGT (ikke fra din egen Facebook-konto, du trenger ikke være innlogget), med tittel, ingress og lenke, noen minutter etter at det er publisert. Bare publiserte innlegg (ikke utkast) datert de siste 14 dagene, og hvert innlegg bare én gang. Facebook-gruppa må du dele til selv: åpne innlegget på Facebook-siden og velg Del → Gruppe, eller bruk Kopier lenke nederst i innlegget." }
       - { name: draft, label: "Utkast (forhåndsvisning)", type: boolean, default: false, description: "Med hake: innlegget vises bare på hpgt.com/utkast/ + adressen (f.eks. hpgt.com/utkast/mitt-innlegg/), 2–3 minutter etter lagring. Ikke på forsiden, under Nytt eller i søket. Fjern haken når det er klart, så publiseres det." }
       # Skjulte felt: Pages CMS fjerner felt som ikke står her når et innlegg lagres. permalink holder på
       # adressen fra WordPress (gamle lenker), wp_id er sporbarhet tilbake til WordPress.
@@ -131,6 +132,15 @@ content:
       - { name: winnerPhoto, label: "1. plass foto", type: string, description: "Vises i oversikten. Tom til vinneren er kåret." }
       - { name: winnerVideo, label: "1. plass video", type: string }
       - { name: updated, label: Sist oppdatert, type: date }
+      - name: sponsors
+        label: Sponsorer
+        description: "Vises som logoer under «Sponsorer» nederst på konkurransesiden, i denne rekkefølgen. Logoen lenker til bedriften."
+        type: object
+        list: true
+        fields:
+          - { name: name, label: Firmanavn, type: string, required: true }
+          - { name: logo, label: "Logo (SVG eller PNG med gjennomsiktig bakgrunn)", type: image, required: true, description: "Tom kant rundt logoen skjæres bort, og logoen skaleres automatisk ved publisering.", options: { media: images, path: public/media/sponsors } }
+          - { name: url, label: "Lenke (https://…), til forsiden eller en bestemt side hos sponsoren", type: string, required: true }
       - { name: wp_id, label: WordPress-ID, type: number, hidden: true }
       - { name: body, label: Tekst, type: rich-text, description: "Bilder i teksten tilpasses automatisk, du trenger ikke gjøre noe: alle kan klikkes for å forstørres, plakater, QR-koder og andre bilder som ikke er foto vises mindre, og flere bilder i samme avsnitt vises i rutenett. Bildetekst: skriv den i kursiv på linjen rett under bildet (Shift+Enter, ikke nytt avsnitt). Får et bilde feil størrelse, kan du gi filen «-full» (full bredde), «-half» (halv bredde) eller «-small» (liten) sist i navnet før du laster den opp (f.eks. «kart-full.png»)." }
 

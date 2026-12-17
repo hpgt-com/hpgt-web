@@ -38,6 +38,8 @@ const postSchema = z.object({
   attachments: z.array(z.object({ title: z.string(), file: z.string() })).default([]),
   permalink,
   draft: z.boolean().default(false),
+  // Legges ut på klubbens Facebook-side etter publisering (scripts/facebook/, jobben «facebook» i deploy.yml)
+  facebook: z.boolean().default(false),
   wp_id: z.number().optional(),
   event: eventFields,
 });
@@ -54,6 +56,12 @@ const pageSchema = z.object({
   winnerPhoto: z.preprocess(empty, z.string().optional()),
   winnerVideo: z.preprocess(empty, z.string().optional()),
   updated: z.coerce.date().optional(),
+  // Sponsorene for en konkurranse (CompetitionSponsors.astro): logoer med lenke til bedriften nederst på siden
+  sponsors: z.array(z.object({
+    name: z.string().min(1),
+    logo: z.string().regex(/^\/media\/(sponsors|competitions\/\d{4}\/sponsors)\/[^/]+\.(svg|png|webp|jpe?g)$/i, "Logoen må ligge i public/media/sponsors/ eller public/media/competitions/ÅR/sponsors/"),
+    url: z.string().url().startsWith("https://"),
+  })).nullish(),
   wp_id: z.number().optional(),
 });
 const pages = defineCollection({ loader: glob({ pattern: "**/*.md", base: "./src/content/pages" }), schema: pageSchema });

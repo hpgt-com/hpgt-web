@@ -91,6 +91,11 @@ Når en redaktør lagrer, committer Pages CMS til `main`, og «Bygg og publiser�
 oversettelsene og oversetter bare ny eller endret tekst. `build` bygger og kontrollerer nettstedet. `publish` setter inn
 skjemaenes ID-er og publiserer med Wrangler. Det tar 2–3 minutter, og feiler et steg, blir forrige versjon stående.
 
+Etter `publish` legger jobben `facebook` ut innleggene som har «Legg ut på Facebook-siden til HPGT» på, på klubbens
+Facebook-side, som siden og ikke som en person ([0011](decisions/0011-facebook-page-posts.md)). Hva som er lagt ut
+fra før, leses fra Facebook-siden, så ingenting legges ut to ganger. Feiler den, er nettstedet publisert likevel.
+Facebook-gruppa kan ikke apper poste i, så den deles til for hånd.
+
 De tre jobbene er skilt fra hverandre med vilje (`.github/workflows/deploy.yml`). Før dem kjører jobben `guard`, som
 stopper publiseringen hvis en commit uten pull request har endret noe annet enn innholdet (se
 [operations.md](operations.md#når-publiseringen-feiler)).
@@ -100,6 +105,7 @@ stopper publiseringen hvis en commit uten pull request har endret noe annet enn 
 | `translate` | En kortvarig innlogging hos Anthropic (miljøet `translation`) | Bare oversettelsesskriptet, ikke pakkene til nettstedet |
 | `build` | Ingen hemmeligheter | Ja (npm-pakker og bygget) |
 | `publish` | Cloudflare-tokenet (miljøet `production`) | Nei, bare Wrangler, installert fra `deploy/package-lock.json` uten installasjonsskript |
+| `facebook` | Sidetokenet til Facebook-siden (miljøet `facebook`) | Bare `scripts/facebook/post.mjs`, uten avhengigheter |
 
 Pull requests (også fra administratorer) bygges og kontrolleres av `pr-check.yml`, `security.yml` og
 `code-scanning.yml` før de kan merges, men publiseres ikke.
@@ -110,7 +116,7 @@ Pull requests (også fra administratorer) bygges og kontrolleres av `pr-check.ym
 |---|---|---|
 | Nyheter, referater, arrangementer | `src/content/posts/YEAR/*.md` | Pages CMS |
 | Faste sider (For piloter, Klubben …) | `src/content/pages/*.md` | Pages CMS |
-| Konkurranser | `src/content/pages/konkurranser/YEAR.md` | Pages CMS |
+| Konkurranser, med sponsorene for året (logo og lenke, vises nederst på siden med `CompetitionSponsors.astro` når teksten ikke har en egen «Sponsorer»-overskrift) | `src/content/pages/konkurranser/YEAR.md` | Pages CMS |
 | Kurssider | `src/content/courses/*.md` | Pages CMS |
 | Forsiden, styret, RadioID-registeret | `src/data/front-page.json`, `board.json`, `radio-id.json` | Pages CMS |
 | Sponsorene i stripen «Støttet av» nederst på alle sidene (logo, lenke, start- og sluttdato). Logoene trimmes og skaleres i bygget (`scripts/resize-images.mjs`). Uten sponsorer vises ingen stripe | `src/data/sponsors.json`, logoene i `public/media/sponsors/` | Pages CMS |
