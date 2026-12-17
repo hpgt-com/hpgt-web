@@ -1,6 +1,6 @@
 # 0011: Innlegg legges ut automatisk på Facebook-siden, ikke i gruppa
 
-- **Status:** Foreslått
+- **Status:** Vedtatt
 - **Dato:** 2026-12-16
 
 ## Bakgrunn
