@@ -114,12 +114,20 @@ legges det ut igjen ved neste publisering. Fjern haken i Pages CMS først. Uten 
 
 **Sette det opp (én gang), i Meta Business-kontoen som eier siden:**
 1. developers.facebook.com → My Apps → Create App → typen **Business**, knyttet til Business-kontoen til HPGT. Navn
-   f.eks. «HPGT hpgt.com». Legg til produktet for Pages API.
+   f.eks. «HPGT hpgt.com». Legg til bruksområdet for å administrere sider (Pages API).
+   Klubben har fra før appen «HPGT Site» (fra WordPress-tiden), som kan brukes i stedet: nullstill *App secret*
+   (App settings → Basic), fjern gamle WordPress-adresser og roller, knytt den til Business-kontoen
+   (business.facebook.com → Settings → Accounts → Apps → Add → Connect an app ID) og gjenopprett Graph API-tilgangen
+   hvis Meta har slått den av (Alerts i dashbordet). Den er av typen «None» og trenger ikke noe produkt: tillatelsene
+   velges når tokenet lages (steg 4). En gjenopprettet app får bare bruke den nyeste API-versjonen, så `GRAPH` i
+   `scripts/facebook/post.mjs` må være den nyeste.
+   Sett appen i **Live**-modus (personvernerklæring: `https://hpgt.com/personvern/`). I utviklingsmodus ser bare de
+   med en rolle i appen innleggene den legger ut.
 2. business.facebook.com → Settings → Users → **System users** → Add: en systembruker med rollen Employee.
 3. Gi systembrukeren tilgang til siden HPGT (Assign assets → Pages → «Create content») og til appen.
 4. Generate new token for systembrukeren: velg appen, utløp **Never**, og tillatelsene `pages_manage_posts`,
    `pages_read_engagement` og `pages_show_list`.
-5. Hent sidetokenet: `GET https://graph.facebook.com/v24.0/me/accounts` med systembrukerens token. Svaret har
+5. Hent sidetokenet: `GET https://graph.facebook.com/v27.0/me/accounts` med systembrukerens token. Svaret har
    `id` (side-ID-en) og `access_token` (sidetokenet) for HPGT. Gjør dette på din egen maskin; lim aldri tokenet inn i
    en sak, en chat eller en fil i repoet.
 6. GitHub `hpgt-web` → Settings → Environments → New environment `facebook`, begrenset til `main`. Legg inn variabelen
@@ -129,8 +137,9 @@ legges det ut igjen ved neste publisering. Fjern haken i Pages CMS først. Uten 
 Meta kan be om at virksomheten (klubben) verifiseres før appen får bruke tillatelsene. Så lenge bare klubbens egne
 roller bruker appen, trengs ikke full App Review.
 
-**Graph API-versjonen** står i `scripts/facebook/post.mjs` (`GRAPH`). Meta støtter hver versjon i omtrent to år; bytt
-til en nyere i en pull request før den går ut (Meta sender e-post til utviklerne av appen).
+**Graph API-versjonen** står i `scripts/facebook/post.mjs` (`GRAPH`). Den er v27.0 (november 2026). Meta støtter hver
+versjon i omtrent to år; bytt til en nyere i en pull request før den går ut (Meta sender e-post til utviklerne av
+appen).
 
 ### Fornye Cloudflare-tokenet (årlig)
 1. Cloudflare → Workers & Pages → `hpgt-web` → Settings → Builds → **Create token**. Navn:

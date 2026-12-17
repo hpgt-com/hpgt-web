@@ -11,7 +11,7 @@ import { candidates, message, alreadyPosted, MAX_PER_RUN } from "./lib.mjs";
 
 const ORIGIN = "https://hpgt.com";
 // Versjonen av Graph API. Meta støtter hver versjon i omtrent to år; bytt til en nyere før den utløper.
-const GRAPH = "https://graph.facebook.com/v24.0";
+const GRAPH = "https://graph.facebook.com/v27.0";
 
 const file = process.argv[2];
 if (!file) throw new Error("Bruk: node scripts/facebook/post.mjs <facebook.json>");
