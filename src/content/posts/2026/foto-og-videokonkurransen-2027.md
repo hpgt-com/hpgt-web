@@ -13,7 +13,7 @@ Konkurransen starter 1. januar 2027, og bilder og videoer tatt fra og med den da
 
 Regler, kategorier, premier og hvordan du sender inn kommer i januar.
 
-Til da kan du se hva som vant sist på [Konkurranser](/klubben/konkurranser/).
+Til da kan du se vinnerne og bidragene fra de forrige konkurransene på [Konkurranser](/klubben/konkurranser/).
 
 ![Paraglider over fjellryggene med havet og øyene i bakgrunnen](/media/competitions/2019/entries/hadseløya.jpg)
 
