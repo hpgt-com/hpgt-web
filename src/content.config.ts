@@ -38,6 +38,8 @@ const postSchema = z.object({
   attachments: z.array(z.object({ title: z.string(), file: z.string() })).default([]),
   permalink,
   draft: z.boolean().default(false),
+  // Legges ut på klubbens Facebook-side etter publisering (scripts/facebook/, jobben «facebook» i deploy.yml)
+  facebook: z.boolean().default(false),
   wp_id: z.number().optional(),
   event: eventFields,
 });
