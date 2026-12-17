@@ -13,7 +13,7 @@ Konkurransen varer fra januar til oktober 2027, og alle bilder og alt videooppta
 
 Mer info rundt konkurransen, dato, regler osv. blir publisert i egen post på nyåret.
 
-Se tidligere års bidrag i konkurransene som har vært her: [Konkurranser](/klubben/konkurranser/)
+Begynn allerede nå å høste inspirasjon fra tidligere års konkurranser og bidrag: [Konkurranser](/klubben/konkurranser/)
 
 ![Paraglider over fjellryggene med havet og øyene i bakgrunnen](/media/competitions/2019/entries/hadseløya.jpg)
 
