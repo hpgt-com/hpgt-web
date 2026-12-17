@@ -12,6 +12,7 @@ import EventBox from "../components/EventBox.astro";
 import UpcomingCourses from "../components/UpcomingCourses.astro";
 import SectionOverview from "../components/SectionOverview.astro";
 import CompetitionOverview from "../components/CompetitionOverview.astro";
+import CompetitionSponsors from "../components/CompetitionSponsors.astro";
 import CourseOverview from "../components/CourseOverview.astro";
 import { formatDate, url, link, courseLink, site } from "../lib/site";
 import Arrow from "../components/Arrow.astro";
@@ -29,8 +30,11 @@ export async function getStaticPaths() {
   ];
 }
 const { type, entry, draft = false } = Astro.props as any;
-const { Content, headings } = await render(entry);
+const { Content, headings: bodyHeadings } = await render(entry);
 const d = entry.data;
+// Sponsorene fra feltet i Pages CMS kommer etter teksten, og med i innholdsfortegnelsen
+const sponsors = type === "page" && !bodyHeadings.some((h) => h.slug.startsWith("sponsor")) ? (d.sponsors ?? []) : [];
+const headings = sponsors.length ? [...bodyHeadings, { depth: 2, slug: "sponsorer", text: "Sponsorer" }] : bodyHeadings;
 let meta: string | undefined;
 if (type === "post") meta = `${d.author ? `Av ${d.author} · ` : ""}${formatDate(d.date)}`;
 if (type !== "post" && d.updated) meta = `Sist oppdatert ${formatDate(d.updated)}`;
@@ -56,6 +60,7 @@ const back = type === "course" ? { label: "Kurs", url: url("/kurs/") } : isEvent
     {d.template === "konkurranser" && <CompetitionOverview />}
     {d.template === "logo" && <LogoDownloads />}
     <Content />
+    <CompetitionSponsors sponsors={sponsors} />
     {d.template === "kurs" && <CourseOverview />}
     {d.template === "seksjon" && <SectionOverview />}
     {d.template === "radioid" && <RadioIdForm />}

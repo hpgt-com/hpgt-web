@@ -176,6 +176,11 @@ tokenet er byttet.
 2. Oppdater registeret i Pages CMS (RadioID) og lagre.
 3. Lukk saken.
 
+### Legge inn en sponsor for en konkurranse
+1. Pages CMS → «Konkurranser» → året → «Sponsorer» → legg til firmanavn, logo og lenke (https://…). Lagre.
+2. Logoene vises nederst på konkurransesiden under «Sponsorer», og hver logo lenker til bedriften. Har teksten allerede
+   en overskrift «Sponsorer» med logoer (de gamle sidene), brukes den i stedet.
+
 ### Legge inn en sponsor
 1. Pages CMS → «Sponsorer» → legg til firmanavn, logo (helst SVG, ellers PNG med gjennomsiktig bakgrunn), lenke og
    eventuelt «Vises fra og med» og «Vises til og med». Lagre. Siden publiseres med en gang.

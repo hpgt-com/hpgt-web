@@ -132,6 +132,15 @@ content:
       - { name: winnerPhoto, label: "1. plass foto", type: string, description: "Vises i oversikten. Tom til vinneren er kåret." }
       - { name: winnerVideo, label: "1. plass video", type: string }
       - { name: updated, label: Sist oppdatert, type: date }
+      - name: sponsors
+        label: Sponsorer
+        description: "Vises som logoer under «Sponsorer» nederst på konkurransesiden, i denne rekkefølgen. Logoen lenker til bedriften."
+        type: object
+        list: true
+        fields:
+          - { name: name, label: Firmanavn, type: string, required: true }
+          - { name: logo, label: "Logo (SVG eller PNG med gjennomsiktig bakgrunn)", type: image, required: true, description: "Tom kant rundt logoen skjæres bort, og logoen skaleres automatisk ved publisering.", options: { media: images, path: public/media/sponsors } }
+          - { name: url, label: "Lenke (https://…), til forsiden eller en bestemt side hos sponsoren", type: string, required: true }
       - { name: wp_id, label: WordPress-ID, type: number, hidden: true }
       - { name: body, label: Tekst, type: rich-text, description: "Bilder i teksten tilpasses automatisk, du trenger ikke gjøre noe: alle kan klikkes for å forstørres, plakater, QR-koder og andre bilder som ikke er foto vises mindre, og flere bilder i samme avsnitt vises i rutenett. Får et bilde feil størrelse, kan du gi filen «-full» (full bredde), «-half» (halv bredde) eller «-small» (liten) sist i navnet før du laster den opp (f.eks. «kart-full.png»)." }
 

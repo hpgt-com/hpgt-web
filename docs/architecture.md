@@ -116,7 +116,7 @@ Pull requests (også fra administratorer) bygges og kontrolleres av `pr-check.ym
 |---|---|---|
 | Nyheter, referater, arrangementer | `src/content/posts/YEAR/*.md` | Pages CMS |
 | Faste sider (For piloter, Klubben …) | `src/content/pages/*.md` | Pages CMS |
-| Konkurranser | `src/content/pages/konkurranser/YEAR.md` | Pages CMS |
+| Konkurranser, med sponsorene for året (logo og lenke, vises nederst på siden med `CompetitionSponsors.astro` når teksten ikke har en egen «Sponsorer»-overskrift) | `src/content/pages/konkurranser/YEAR.md` | Pages CMS |
 | Kurssider | `src/content/courses/*.md` | Pages CMS |
 | Forsiden, styret, RadioID-registeret | `src/data/front-page.json`, `board.json`, `radio-id.json` | Pages CMS |
 | Sponsorene i stripen «Støttet av» nederst på alle sidene (logo, lenke, start- og sluttdato). Logoene trimmes og skaleres i bygget (`scripts/resize-images.mjs`). Uten sponsorer vises ingen stripe | `src/data/sponsors.json`, logoene i `public/media/sponsors/` | Pages CMS |
