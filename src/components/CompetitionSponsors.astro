@@ -1,0 +1,16 @@
+---
+// Sponsorene for en konkurranse (feltet «Sponsorer» på konkurransesiden i Pages CMS). Vises nederst på siden som
+// logoer med lenke til bedriften, med samme stil som listene under «## Sponsorer» i teksten (src/design/style.css).
+import { url, slug } from "../lib/site";
+const { sponsors = [] } = Astro.props as { sponsors?: { name: string; logo: string; url: string }[] };
+---
+{sponsors.length > 0 && (
+  <>
+    <h2 id="sponsorer">Sponsorer</h2>
+    <ul>
+      {sponsors.map((s) => (
+        <li><a href={s.url} rel="sponsored noopener" data-goatcounter-click={`sponsor-${slug(s.name)}`}><img src={url(s.logo)} alt={s.name} width="160" height="56" loading="lazy" decoding="async" /></a></li>
+      ))}
+    </ul>
+  </>
+)}
