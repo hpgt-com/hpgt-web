@@ -3,6 +3,7 @@ title: "Foto- og videokonkurransen er tilbake i 2027"
 date: "2026-12-17T17:05:00"
 categories: ["Konkurranser"]
 author: "Kristoffer"
+facebook: true
 image: "/media/competitions/2019/entries/hadseløya.jpg"
 lead: "Neste år arrangerer klubben foto- og videokonkurransen igjen. Bilder og videoer tatt i 2027 kan være med, så ha kameraet klart fra nyttår."
 ---
