@@ -9,7 +9,7 @@ draft: true
 ---
 Det er en stund siden sist, men nå er foto- og videokonkurransen tilbake. Fang flyturene, startene, landingene, turen opp og stemningen på bakken med kamera, mobil eller drone.
 
-Bidragene må være tatt i 2027, fra og med 1. januar, så lad batteriene i romjula. Vinnerne kåres på julebordet i november.
+Bidragene må være tatt i 2027, fra og med 1. januar, så lad batteriene i romjula. Vinnerne kåres i slutten av november.
 
 Regler, kategorier, premier og hvordan du sender inn kommer i januar. Til da kan du se hva som vant sist på [Konkurranser](/klubben/konkurranser/).
 
