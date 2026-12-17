@@ -47,7 +47,7 @@ glemt.
 | Google Workspace | E-post på @hpgt.com (MX, SPF, DKIM og DMARC ligger i Cloudflare DNS) | Administratoren av Workspace |
 | platform.claude.com (Anthropic) | Oversettelse til engelsk, betalt med forhåndskjøpt kreditt | Administratorene av organisasjonen |
 | GoatCounter | Besøksstatistikk og klikkhendelser for hpgt.com (`hpgt-web`) og flysteder (`hpgt-flysteder`), én konto med to nettsteder | Brukerne av kontoen (Settings → Users) |
-| Meta Business-kontoen til HPGT (business.facebook.com) | Eier Facebook-siden HPGT, appen «HPGT hpgt.com» og systembrukeren som legger ut innlegg fra nettstedet (se [Facebook-siden](#facebook-siden)) | Administratorene av Business-kontoen |
+| Meta Business-kontoen til HPGT (business.facebook.com) | Eier Facebook-siden HPGT, appen «HPGT Site» (App ID 179648635481376) og systembrukeren «hpgt.com» som legger ut innlegg fra nettstedet (se [Facebook-siden](#facebook-siden)) | Administratorene av Business-kontoen |
 | Pages CMS (app.pagescms.org) | Editoren. Administratorer logger inn med GitHub, redaktører med e-post | Administratorer inviterer redaktører |
 
 Når noen går ut av styret: fjern dem fra hver konto over, og sjekk at minst to personer fortsatt har eiertilgang til
@@ -136,6 +136,22 @@ legges det ut igjen ved neste publisering. Fjern haken i Pages CMS først. Uten 
 
 Meta kan be om at virksomheten (klubben) verifiseres før appen får bruke tillatelsene. Så lenge bare klubbens egne
 roller bruker appen, trengs ikke full App Review.
+
+**Verifisering av klubben** (Business-kontoen → Security Center → Business Verification): typen er **Institution**
+(ideell organisasjon), navnet er «Harstad Hang- og Paragliderklubb» nøyaktig som i Enhetsregisteret, og det
+alternative navnet er HPGT. Meta finner klubben i offentlige registre. Velg treffet med samme telefonnummer som i
+Enhetsregisteret. Trengs et dokument, kan du bruke en utskrift fra brreg.no (uten roller).
+
+**Data access renewal (årlig):** Meta krever at appen gjennomgås omtrent en gang i året. Appen kan ikke settes i Live
+før det er gjort, og den blir begrenset hvis fristen går ut. Meta varsler under Required actions og på e-post. Svarene
+som ble brukt i desember 2026:
+- Allowed usage: bekreft `public_profile` og `email` (de brukes ikke).
+- Data processors: GitHub, Inc., «IT solutions and services, including cloud storage and processing», USA
+  (tokenet ligger som hemmelighet i GitHub Actions).
+- Ansvarlig: Harstad Hang- og Paragliderklubb (org.nr. 996 870 618), Norge. Henvendelser fra myndigheter: No,
+  og None of the above.
+- Personvernerklæring: `https://hpgt.com/personvern/`. Nettsted: `https://hpgt.com`. Facebook Login: No.
+  Instruksjonene for gjennomgang forklarer at appen bare brukes på serversiden til å legge ut på klubbens egen side.
 
 **Graph API-versjonen** står i `scripts/facebook/post.mjs` (`GRAPH`). Den er v27.0 (november 2026). Meta støtter hver
 versjon i omtrent to år; bytt til en nyere i en pull request før den går ut (Meta sender e-post til utviklerne av
