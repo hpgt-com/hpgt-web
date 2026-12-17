@@ -11,9 +11,9 @@ Det er en stund siden sist, men nå er foto- og videokonkurransen tilbake. Fang 
 
 Konkurransen starter 1. januar 2027, og bilder og videoer tatt fra og med den dagen kan være med. Lad batteriene i romjula! Vinnerne kåres i november eller desember 2027.
 
-Regler, kategorier, premier og hvordan du sender inn kommer i januar.
+Mer info rundt konkurransen blir publisert i egen post på nyåret.
 
-Til da kan du se vinnerne og bidragene fra de forrige konkurransene på [Konkurranser](/klubben/konkurranser/).
+Se tidligere års bidrag i konkurransene som har vært her: [Konkurranser](/klubben/konkurranser/)
 
 ![Paraglider over fjellryggene med havet og øyene i bakgrunnen](/media/competitions/2019/entries/hadseløya.jpg)
 
