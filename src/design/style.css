@@ -315,6 +315,9 @@ span.default-image { display: flex; flex-direction: column; align-items: center;
    Alle kan forstørres ved klikk. Kvadratiske og stående bilder vises smalere, liggende grafikk (beslutning 0010) høyst 560 px, «-half» halv tekstbredde, kvadratisk grafikk og «-small» enda smalere,
    og flere bilder i ett avsnitt vises i rutenett. */
 .prose a.img-zoom { display: inline-block; cursor: zoom-in; }
+/* Bildetekst: en kursiv linje rett under bildet i samme avsnitt (Shift+Enter i Pages CMS, ikke nytt avsnitt) vises tett under bildet. */
+.prose p > :is(img, a.img-zoom) + em, .prose p > :is(img, a.img-zoom) + br + em { display: block; margin-top: 6px; font-size: .9rem; line-height: 1.4; color: var(--muted); }
+.prose p:has(> :is(img, a.img-zoom) + em, > :is(img, a.img-zoom) + br + em) :is(img, a.img-zoom) { margin-bottom: 0; vertical-align: top; }
 .prose img.img--narrow { max-width: min(100%, 400px); height: auto; }
 .prose img.img--small { max-width: min(100%, 300px); height: auto; border-radius: 6px; }
 .prose img.img--half { max-width: min(100%, 380px); height: auto; }

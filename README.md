@@ -87,7 +87,8 @@ brede, og flere bilder i ett avsnitt vises i rutenett. Grafikk (plakater, QR-kod
 innholdet og vises mindre: liggende grafikk høyst 560 px på PC og full bredde på mobil, kvadratisk
 og stående grafikk høyst 300 px ([beslutning 0010](docs/decisions/0010-graphics-sized-automatically.md)). Bommer regelen,
 kan endelsen `-full`, `-half` (380 px) eller `-small` (300 px) på filnavnet (f.eks. `kart-full.png`) overstyre den. Reglene står i
-`src/lib/image-sizes.mjs` og `src/lib/rehype-base.mjs`.
+`src/lib/image-sizes.mjs` og `src/lib/rehype-base.mjs`. En kursiv linje rett under et bilde i samme avsnitt
+(Shift+Enter i Pages CMS) vises som bildetekst, tett under bildet og i dempet farge (`src/design/style.css`).
 
 **Hva som hører hjemme hvor:** bilder som brukes på nettstedet, og ferdige, offentlige dokumenter (signerte referater,
 årsberetninger) hører hjemme her. Repoet er offentlig: utkast, regnskap, medlemslister og andre interne dokumenter
