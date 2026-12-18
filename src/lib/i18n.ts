@@ -18,7 +18,7 @@ export const T = {
     upcoming: "Kommende kurs og fagdager", noCourses: "Ingen kurs er satt opp akkurat nå. Følg med her og i Facebook-gruppa",
     previousWas: "forrige var", fullCalendar: "Hele kalenderen", contactMe: "Kontakt meg om:", portrait: "Portrett av", board: "Styret",
     darkMode: "Mørkt tema", search: "Søk", reportError: "Meld feil på denne siden", privacy: "Personvern", serviceStatus: "Driftsstatus", showSubpages: "vis undersider",
-    exploreCourses: "Utforsk kurs", flyWithUs: "Fly med oss", flyTandem: "Fly tandem", calendar: "Aktivitetskalender", intoTheAir: "Ut i lufta", findYourWay: "Finn din vei inn.",
+    exploreCourses: "Utforsk kurs", flyWithUs: "Fly med oss", calendar: "Aktivitetskalender", intoTheAir: "Ut i lufta", findYourWay: "Finn din vei inn.",
     aboutClub: "Om klubben", sponsors: "Støttet av", newTab: "åpnes i ny fane", heroAlt: "Tandemflyging over snødekte fjell ved Harstad",
   },
   en: {
@@ -28,7 +28,7 @@ export const T = {
     upcoming: "Upcoming courses and training days", noCourses: "No courses are scheduled right now. Keep an eye on this page and our Facebook group",
     previousWas: "the last one was", fullCalendar: "Full calendar", contactMe: "Contact me about:", portrait: "Portrait of", board: "Board",
     darkMode: "Dark mode", search: "Search", reportError: "Report an error on this page", privacy: "Privacy", serviceStatus: "Service status", showSubpages: "show subpages",
-    exploreCourses: "Explore courses", flyWithUs: "Fly with us", flyTandem: "Fly tandem", calendar: "Activity calendar", intoTheAir: "Into the air", findYourWay: "Find your way in.",
+    exploreCourses: "Explore courses", flyWithUs: "Fly with us", calendar: "Activity calendar", intoTheAir: "Into the air", findYourWay: "Find your way in.",
     aboutClub: "About the club", sponsors: "Supported by", newTab: "opens in a new tab", heroAlt: "Tandem flight over snow-covered mountains near Harstad",
   },
 } as const;
