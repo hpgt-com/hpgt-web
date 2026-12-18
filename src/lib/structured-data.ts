@@ -45,7 +45,7 @@ export const clubLd = () => ({
   ...club(),
   logo: new URL("/assets/img/hpgt-logo.png", site.url).href,
   email: site.email.chair,
-  sameAs: [site.facebook, site.instagram].filter(Boolean),
+  sameAs: [site.facebookPage, site.instagram].filter(Boolean),
   address: { "@type": "PostalAddress", addressLocality: "Harstad", addressCountry: "NO" },
 });
 
