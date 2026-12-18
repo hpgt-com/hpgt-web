@@ -13,6 +13,13 @@
       "url": "https://www.syride.com/",
       "from": "2027-01-01",
       "until": "2027-12-31"
+    },
+    {
+      "name": "STODEUS",
+      "logo": "/media/sponsors/stodeus.png",
+      "url": "https://www.stodeus.com/",
+      "from": "2027-01-01",
+      "until": "2027-12-31"
     }
   ]
 }
