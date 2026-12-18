@@ -1,9 +1,9 @@
 ---
 // Tabell over foto- og videokonkurransene på /klubben/konkurranser/, bygget fra sidene i src/content/pages/konkurranser/.
-// En ny konkurranse opprettet i Pages CMS (Konkurranser) dukker opp her automatisk.
+// En ny konkurranse opprettet i Pages CMS (Konkurranser) dukker opp her automatisk, men ikke mens den er et utkast.
 import { getCollection } from "astro:content";
 import { url, link } from "../lib/site";
-const competitions = (await getCollection("pages", (s) => s.id.startsWith("konkurranser/"))).sort((a, b) => (b.data.year ?? 0) - (a.data.year ?? 0));
+const competitions = (await getCollection("pages", (s) => s.id.startsWith("konkurranser/") && !s.data.draft)).sort((a, b) => (b.data.year ?? 0) - (a.data.year ?? 0));
 ---
 {competitions.length > 0 && <>
   <h2 id="foto-og-videokonkurranser">Foto- og videokonkurranser</h2>

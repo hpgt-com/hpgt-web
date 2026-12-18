@@ -56,6 +56,8 @@ const pageSchema = z.object({
   winnerPhoto: z.preprocess(empty, z.string().optional()),
   winnerVideo: z.preprocess(empty, z.string().optional()),
   updated: z.coerce.date().optional(),
+  // Utkast (konkurransesidene i Pages CMS): bare på /utkast/<adresse>/, ikke i oversikten, søket eller nettstedskartet
+  draft: z.boolean().default(false),
   // Sponsorene for en konkurranse (CompetitionSponsors.astro): logoer med lenke til bedriften nederst på siden
   sponsors: z.array(z.object({
     name: z.string().min(1),
