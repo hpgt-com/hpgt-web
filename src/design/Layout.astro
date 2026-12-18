@@ -75,7 +75,7 @@ const isActive = (u: string) => !isExternal(u) && (section ? u === section.url :
       {/* Bunnen viser de samme seksjonene som toppmenyen (menu.json → sections), som et nettstedskart */}
       {menu.sections.map((s) => <nav aria-label={menuLabel(lang, s.text)}><h2>{menuLabel(lang, s.text)}</h2>
         {[{ text: s.first, url: s.url }, ...s.pages].map((m) => <a href={href(m.url)}>{menuLabel(lang, m.text)}{isExternal(m.url) && <> <Arrow /></>}</a>)}</nav>)}
-      <nav aria-label={t.follow}><h2>{t.follow}</h2><a href={site.facebook}>Facebook&nbsp;<Arrow /></a><a href={site.instagram}>Instagram&nbsp;<Arrow /></a></nav>
+      <nav aria-label={t.follow}><h2>{t.follow}</h2><a href={site.facebookPage}>{t.facebookPage}&nbsp;<Arrow /></a><a href={site.facebook}>{t.facebookGroup}&nbsp;<Arrow /></a><a href={site.instagram}>Instagram&nbsp;<Arrow /></a></nav>
     </div>
     <div class="wrap foot__end"><p class="quote">«{site.quote.text}» <span>– {site.quote.source}</span></p><p class="muted">{site.webAnalytics ? t.noTrackingStats : t.noTracking} <a class="foot__link" href={href("/personvern/")}>{t.privacy}</a>{(site as { statusPage?: string }).statusPage && <> · <a class="foot__link" href={(site as { statusPage?: string }).statusPage}>{t.serviceStatus}</a></>}</p>
       {/* «Meld feil»: tar med adressen til siden man er på (ReportErrorForm.astro) */}

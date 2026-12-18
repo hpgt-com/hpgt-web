@@ -12,7 +12,7 @@ export type Lang = "nb" | "en";
 
 export const T = {
   nb: {
-    skip: "Hopp til innhold", menu: "Meny", mainMenu: "Hovedmeny", club: "Klubben", pilots: "For piloter", follow: "Følg oss",
+    skip: "Hopp til innhold", menu: "Meny", mainMenu: "Hovedmeny", club: "Klubben", pilots: "For piloter", follow: "Følg oss", facebookPage: "Facebook-side", facebookGroup: "Facebook-gruppe",
     noTracking: "Ingen sporing eller informasjonskapsler.", noTrackingStats: "Ingen informasjonskapsler eller sporing. Anonym besøksstatistikk via Cloudflare og GoatCounter.", home: "Hjem", breadcrumb: "Brødsmuler", onThisPage: "På denne siden",
     lastUpdated: "Sist oppdatert", courses: "Kurs", allCourses: "Alle kurs", ourCourses: "Kursene våre", nextCourse: "Neste kurs",
     upcoming: "Kommende kurs og fagdager", noCourses: "Ingen kurs er satt opp akkurat nå. Følg med her og i Facebook-gruppa",
@@ -22,7 +22,7 @@ export const T = {
     aboutClub: "Om klubben", sponsors: "Støttet av", newTab: "åpnes i ny fane", heroAlt: "Tandemflyging over snødekte fjell ved Harstad",
   },
   en: {
-    skip: "Skip to content", menu: "Menu", mainMenu: "Main menu", club: "The club", pilots: "For pilots", follow: "Follow us",
+    skip: "Skip to content", menu: "Menu", mainMenu: "Main menu", club: "The club", pilots: "For pilots", follow: "Follow us", facebookPage: "Facebook page", facebookGroup: "Facebook group",
     noTracking: "No tracking or cookies.", noTrackingStats: "No cookies or tracking. Anonymous visitor statistics via Cloudflare and GoatCounter.", home: "Home", breadcrumb: "Breadcrumb", onThisPage: "On this page",
     lastUpdated: "Last updated", courses: "Courses", allCourses: "All courses", ourCourses: "Our courses", nextCourse: "Next course",
     upcoming: "Upcoming courses and training days", noCourses: "No courses are scheduled right now. Keep an eye on this page and our Facebook group",
