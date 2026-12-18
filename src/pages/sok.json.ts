@@ -20,7 +20,7 @@ const plainText = (md = "") =>
 export async function GET() {
   const [posts, pages, courses, pagesEn, coursesEn, postsEn] = await Promise.all([
     getCollection("posts", (p) => !p.data.draft),
-    getCollection("pages"),
+    getCollection("pages", (p) => !p.data.draft),
     getCollection("courses"),
     getCollection("pages_en"),
     getCollection("courses_en"),

@@ -102,6 +102,8 @@ en sak før noe utløper. Oppdater datoen der hver gang et token eller en nøkke
    nytt innlegg i klubbens Facebook-gruppe (Facebook henter bildet og tittelen). Facebook lar ikke apper publisere i
    grupper, og delingsvinduet kan ofte ikke dele til en gruppe, så dette gjøres for hånd. Er innlegget lagt ut på
    Facebook-siden, kan en administrator av siden i stedet dele det derfra: Del → Gruppe, som HPGT.
+5. Konkurransesidene (Pages CMS → «Konkurranser») har samme hake. Et utkast vises på
+   `hpgt.com/utkast/klubben/konkurranser/ÅR/`, ikke i oversikten på Konkurranser eller i søket, og har `noindex`.
 
 ### Facebook-siden
 

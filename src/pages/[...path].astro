@@ -20,12 +20,13 @@ import { eventLd, ldJson } from "../lib/structured-data";
 
 export async function getStaticPaths() {
   const trim = (e: any) => link(e).replace(/^\/|\/$/g, "");
-  const [posts, drafts, pages, courses] = await Promise.all([getCollection("posts", (p) => !p.data.draft), getCollection("posts", (p) => p.data.draft), getCollection("pages"), getCollection("courses")]);
+  const [posts, drafts, pages, draftPages, courses] = await Promise.all([getCollection("posts", (p) => !p.data.draft), getCollection("posts", (p) => p.data.draft), getCollection("pages", (p) => !p.data.draft), getCollection("pages", (p) => p.data.draft), getCollection("courses")]);
   return [
     ...posts.map((entry) => ({ params: { path: trim(entry) }, props: { type: "post", entry } })),
     // Utkast: forhåndsvisning på /utkast/<adresse>/. Ikke i lister, søk eller sitemap, og noindex.
     ...drafts.map((entry) => ({ params: { path: `utkast/${trim(entry)}` }, props: { type: "post", entry, draft: true } })),
     ...pages.map((entry) => ({ params: { path: trim(entry) }, props: { type: "page", entry } })),
+    ...draftPages.map((entry) => ({ params: { path: `utkast/${trim(entry)}` }, props: { type: "page", entry, draft: true } })),
     ...courses.map((entry) => ({ params: { path: courseLink(entry).replace(/^\/|\/$/g, "") }, props: { type: "course", entry } })),
   ];
 }
@@ -48,7 +49,8 @@ const back = type === "course" ? { label: "Kurs", url: url("/kurs/") } : isEvent
 <Layout title={draft ? `Utkast: ${d.title}` : d.title} description={d.lead} image={d.image} noindex={draft}>
   <Article title={d.title} lead={d.lead} image={type !== "post" ? d.image : undefined} meta={meta}
     categories={type === "post" ? d.categories : undefined} back={back} headings={headings}>
-    {draft && <aside class="draft-note" role="note"><strong>Utkast, bare forhåndsvisning.</strong> Denne adressen står ikke på forsiden, under Nytt eller i søket. Når innlegget er klart, fjerner du haken «Utkast» i Pages CMS. Da publiseres det på <code>{link(entry)}</code>.</aside>}
+    {draft && type === "post" && <aside class="draft-note" role="note"><strong>Utkast, bare forhåndsvisning.</strong> Denne adressen står ikke på forsiden, under Nytt eller i søket. Når innlegget er klart, fjerner du haken «Utkast» i Pages CMS. Da publiseres det på <code>{link(entry)}</code>.</aside>}
+    {draft && type === "page" && <aside class="draft-note" role="note"><strong>Utkast, bare forhåndsvisning.</strong> Denne adressen står ikke i oversikten over konkurranser eller i søket. Når siden er klar, fjerner du haken «Utkast» i Pages CMS. Da publiseres den på <code>{link(entry)}</code>.</aside>}
     {type === "course" && d.courseType && <UpcomingCourses type={d.courseType} />}
     {eventData && <script type="application/ld+json" set:html={ldJson(eventData)} />}
     {isEvent && <EventBox a={d.event} />}

@@ -1,3 +1,18 @@
 {
-  "sponsors": []
+  "sponsors": [
+    {
+      "name": "pgpilot",
+      "logo": "/media/sponsors/pgpilot.svg",
+      "url": "https://pgpilot.app/",
+      "from": "2027-01-01",
+      "until": "2027-12-31"
+    },
+    {
+      "name": "Syride",
+      "logo": "/media/sponsors/syride.png",
+      "url": "https://www.syride.com/",
+      "from": "2027-01-01",
+      "until": "2027-12-31"
+    }
+  ]
 }

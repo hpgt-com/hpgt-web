@@ -94,6 +94,7 @@ content:
       - { name: year, label: År, type: number, hidden: true }
       - { name: winnerPhoto, label: "1. plass foto", type: string, hidden: true }
       - { name: winnerVideo, label: "1. plass video", type: string, hidden: true }
+      - { name: draft, label: Utkast, type: boolean, hidden: true }
       - { name: body, label: Tekst, type: rich-text, description: "Bilder i teksten tilpasses automatisk, du trenger ikke gjøre noe: alle kan klikkes for å forstørres, plakater, QR-koder og andre bilder som ikke er foto vises mindre, og flere bilder i samme avsnitt vises i rutenett. Bildetekst: skriv den i kursiv på linjen rett under bildet (Shift+Enter, ikke nytt avsnitt). Får et bilde feil størrelse, kan du gi filen «-full» (full bredde), «-half» (halv bredde) eller «-small» (liten) sist i navnet før du laster den opp (f.eks. «kart-full.png»)." }
 
   - name: courses
@@ -132,6 +133,7 @@ content:
       - { name: winnerPhoto, label: "1. plass foto", type: string, description: "Vises i oversikten. Tom til vinneren er kåret." }
       - { name: winnerVideo, label: "1. plass video", type: string }
       - { name: updated, label: Sist oppdatert, type: date }
+      - { name: draft, label: "Utkast (forhåndsvisning)", type: boolean, default: false, description: "Med hake: siden vises bare på hpgt.com/utkast/ + adressen (f.eks. hpgt.com/utkast/klubben/konkurranser/2027/), 2–3 minutter etter lagring. Ikke i oversikten på Konkurranser eller i søket. Fjern haken når den er klar, så publiseres den." }
       - name: sponsors
         label: Sponsorer
         description: "Vises som logoer under «Sponsorer» nederst på konkurransesiden, i denne rekkefølgen. Logoen lenker til bedriften."
