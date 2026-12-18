@@ -56,11 +56,12 @@ async function waitUntilLive(url) {
 }
 
 // Sidens siste innlegg: det som er lagt ut før (også av en tidligere kjøring) hoppes over.
-const feed = (await graph(`${pageId}/published_posts?fields=message&limit=100`)).data ?? [];
+const feed = (await graph(`${pageId}/published_posts?fields=message,attachments{url,target}&limit=100`)).data ?? [];
+console.log(`Leste ${feed.length} innlegg fra Facebook-siden for å se hva som alt er lagt ut.`);
 let posted = 0;
 let failed = 0;
 for (const p of list) {
-  if (alreadyPosted(p.url, feed)) {
+  if (alreadyPosted(p, feed)) {
     console.log(`Allerede på Facebook-siden: ${p.title}`);
     continue;
   }

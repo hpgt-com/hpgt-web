@@ -46,7 +46,22 @@ test("teksten har tittel, ingress og adresse", () => {
 
 test("kjenner igjen innlegg som er lagt ut, men ikke en adresse som bare begynner likt", () => {
   const feed = [{ message: message(post()) }, {}, { message: "Se https://hpgt.com/julebord/bilder/" }];
-  assert.equal(alreadyPosted("https://hpgt.com/julebord/", feed), true);
-  assert.equal(alreadyPosted("https://hpgt.com/jul/", feed), false);
-  assert.equal(alreadyPosted("https://hpgt.com/julebord/", [{ message: "https://hpgt.com/julebord/bilder/" }]), false);
+  assert.equal(alreadyPosted(post(), feed), true);
+  assert.equal(alreadyPosted(post({ url: "https://hpgt.com/jul/", title: "Jul" }), feed), false);
+  assert.equal(alreadyPosted(post({ title: "Noe annet" }), [{ message: "https://hpgt.com/julebord/bilder/" }]), false);
+});
+
+test("kjenner igjen innlegg der Facebook har fjernet adressen fra teksten", () => {
+  // Slik det faktisk skjedde: adressen var borte fra message, så innlegget ble lagt ut tre ganger.
+  const feed = [{ message: "Julebord\n\nVelkommen!" }];
+  assert.equal(alreadyPosted(post(), feed), true);
+});
+
+test("kjenner igjen innlegg på lenkekortet, også via l.facebook.com", () => {
+  const annen = post({ title: "Ny tittel" });
+  assert.equal(alreadyPosted(annen, [{ message: "Noe", attachments: { data: [{ url: "https://hpgt.com/julebord" }] } }]), true);
+  const shim = "https://l.facebook.com/l.php?u=" + encodeURIComponent("https://hpgt.com/julebord/?fbclid=x") + "&h=abc";
+  assert.equal(alreadyPosted(annen, [{ attachments: { data: [{ url: shim }] } }]), true);
+  assert.equal(alreadyPosted(annen, [{ attachments: { data: [{ target: { url: "https://hpgt.com/julebord/" } }] } }]), true);
+  assert.equal(alreadyPosted(annen, [{ attachments: { data: [{ url: "https://hpgt.com/annet/" }] } }]), false);
 });
