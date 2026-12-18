@@ -45,6 +45,12 @@
           "url": "/for-piloter/notam/"
         },
         {
+          "text": "Tandem",
+          "url": "/tandem/",
+          "lead": "Ta med venner og familie på tandemtur med en av klubbens tandempiloter.",
+          "leadEn": "Bring friends and family on a tandem flight with one of the club’s tandem pilots."
+        },
+        {
           "text": "Flystripa",
           "url": "/for-piloter/flystripa/"
         },
