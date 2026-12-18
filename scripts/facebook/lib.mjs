@@ -33,11 +33,33 @@ export function message(post) {
   return [post.title.trim(), lead, post.url].filter(Boolean).join("\n\n");
 }
 
+/** Adressen uten spørring og avsluttende skråstrek. Lenker via l.facebook.com pakkes ut (parameteren u). */
+function normalize(href) {
+  let u;
+  try { u = new URL(href); } catch { return null; }
+  if (/^(l|lm)\.facebook\.com$/.test(u.hostname) && u.searchParams.get("u")) return normalize(u.searchParams.get("u"));
+  return `${u.origin}${u.pathname.replace(/\/+$/, "")}`;
+}
+
 /**
- * Er innlegget allerede lagt ut? Ser etter adressen i teksten til sidens siste innlegg.
- * @param {string} url
- * @param {{ message?: string }[]} feed innleggene på siden (Graph API: published_posts?fields=message)
+ * Er innlegget allerede lagt ut på siden? Ja hvis et av sidens innlegg
+ * - har adressen i teksten (Facebook fjerner den ofte når den er lik lenkekortet, så det holder ikke alene),
+ * - har et lenkekort til adressen (attachments), eller
+ * - begynner med samme tittel.
+ * Heller ett innlegg for lite enn det samme flere ganger.
+ * @param {{ url: string, title: string }} post
+ * @param {{ message?: string, attachments?: { data?: { url?: string, target?: { url?: string } }[] } }[]} feed
+ *   innleggene på siden (Graph API: published_posts?fields=message,attachments{url,target})
  */
-export function alreadyPosted(url, feed) {
-  return feed.some((f) => typeof f?.message === "string" && f.message.split(/\s+/).includes(url));
+export function alreadyPosted(post, feed) {
+  const url = normalize(post.url);
+  const title = post.title.trim();
+  return feed.some((f) => {
+    if (!f) return false;
+    const msg = typeof f.message === "string" ? f.message : "";
+    if (msg.split(/\s+/).some((w) => normalize(w) === url)) return true;
+    if (msg.trim().split("\n")[0].trim() === title) return true;
+    const links = (f.attachments?.data ?? []).flatMap((a) => [a?.url, a?.target?.url]);
+    return links.some((l) => typeof l === "string" && normalize(l) === url);
+  });
 }

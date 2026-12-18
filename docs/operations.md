@@ -108,8 +108,9 @@ en sak før noe utløper. Oppdater datoen der hver gang et token eller en nøkke
 Jobben `facebook` i «Bygg og publiser» legger ut innlegg som har **Legg ut på Facebook-siden til HPGT** på
 (`scripts/facebook/post.mjs`, [0011](decisions/0011-facebook-page-posts.md)). Bare publiserte innlegg datert de siste
 14 dagene, høyst tre per kjøring. Innlegget får tittel, ingress og adressen, og Facebook henter bildet fra siden.
-Adressen i teksten er det jobben bruker for å se hva som er lagt ut: slettes et innlegg på Facebook innen 14 dager,
-legges det ut igjen ved neste publisering. Fjern haken i Pages CMS først. Uten `FACEBOOK_PAGE_ID` og
+Jobben ser hva som er lagt ut ved å lese sidens innlegg: et innlegg regnes som lagt ut hvis tittelen står først i
+teksten, eller lenkekortet eller teksten peker til adressen (Facebook fjerner ofte adressen fra teksten). Slettes alle
+utgavene av et innlegg på Facebook innen 14 dager, legges det ut igjen ved neste publisering. Fjern haken i Pages CMS først. Uten `FACEBOOK_PAGE_ID` og
 `FACEBOOK_PAGE_TOKEN` viser jobben bare hva den ville lagt ut.
 
 **Sette det opp (én gang), i Meta Business-kontoen som eier siden:**
