@@ -20,7 +20,9 @@ export async function sectionFor(path: string, lang: Lang): Promise<Section | un
       pages: courses.map((k) => ({ text: k.data.menuTitle ?? k.data.title, url: courseLink(k), lead: k.data.lead, image: k.data.image })),
     };
   }
-  const s = menu.sections.find((s) => path === s.url || s.pages.some((l) => isInside(path, l.url)));
+  // En side som har eget punkt i toppmenyen (f.eks. Tandem), kan stå som knapp i en seksjon uten å høre til den
+  const own = (u: string) => menu.main.some((m) => m.url === u);
+  const s = menu.sections.find((s) => path === s.url || s.pages.some((l) => !own(l.url) && isInside(path, l.url)));
   if (!s) return undefined;
   // Ingress og bilde til kortene hentes fra sidene selv (engelsk versjon når den finnes)
   const [nb, en] = await Promise.all([getCollection("pages"), lang === "en" ? getCollection("pages_en") : []]);

@@ -13,7 +13,7 @@ request samme dag, hvis endringen ble gjort i et dashbord).
 |---|---|
 | Adresse, e-postadresser, org.nr., Vipps, Facebook og Instagram, lenken til flysteder, statussiden (`statusPage`) | `src/data/site.json` |
 | Forhåndsvisningsmodus (`prototype`), standardbildet for deling (`shareImage`), tokenet for Web Analytics (`webAnalytics`), adressen til GoatCounter (`goatcounter`) | `src/data/site.json` |
-| Menyer og seksjoner | `src/data/menu.json` |
+| Menyer og seksjoner (en side med eget punkt i toppmenyen, som Tandem, kan også stå som knapp i en seksjon uten å flytte seksjonsmarkeringen) | `src/data/menu.json` |
 | Innhold, styret, RadioID-registeret, standardbilder | Pages CMS |
 | Nettstedsnøkkelen for Turnstile, ID-ene til GitHub-appen | GitHub → `hpgt-web` → Settings → Environments → `production` (variabler) |
 | Hemmeligheter (Turnstile-hemmeligheten, appnøkkelen, Cloudflare-tokenet) | Cloudflare og `production`, aldri i filer (se [Hemmeligheter og variabler](#hemmeligheter-og-variabler)) |
