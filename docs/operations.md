@@ -192,9 +192,10 @@ tokenet er byttet.
 3. Datoene gjelder i norsk tid. «Bygg og publiser» kjører hver natt kl. 00:05 norsk tid, men publiserer
    bare når en sponsor starter eller går ut den dagen (jobben `dates`, `scripts/sponsor-dates.mjs`). Andre netter
    stopper den etter noen sekunder.
-4. GitHub slår av planlagte kjøringer i et offentlig repo når det ikke har vært aktivitet på 60 dager, og sier fra på
-   e-post. Slå den på igjen under Actions → «Bygg og publiser» → **Enable workflow**, eller kjør den for hånd på
-   datoen.
+4. GitHub slår av planlagte kjøringer i et offentlig repo når det ikke har vært aktivitet på 60 dager. «Hold planene i
+   live» (`.github/workflows/keepalive.yml`) slår dem på igjen via API-et den 1. hver måned, uten commits. Kommer det
+   likevel e-post om at en arbeidsflyt er slått av, slå den på under Actions → «Bygg og publiser» → **Enable workflow**,
+   eller kjør den for hånd på datoen.
 
 ### Behandle en feilmelding («Meld feil»)
 1. Hver side har lenken «Meld feil på denne siden» nederst (engelsk: «Report an error on this page»). Den åpner
@@ -216,8 +217,9 @@ Fire uavhengige sjekker. Følg repoene som er nevnt under (Watch → Custom → 
 | **Utløpsdatoer** («Utløper snart» i det private `hpgt-com/operations`) | GitHub Actions, mandager | Tokens, nøkler og domenet, 45 dager i forveien (90 for domenet) | En sak i `hpgt-com/operations` |
 
 flying-sites har også egne sjekker (helsesjekk av datatjenesten hver time, nattlig sikkerhetskopi, UptimeRobot); se
-`docs/operations.md` der. Planlagte arbeidsflyter stopper etter 60 dager uten commit i repoet (GitHub sender e-post
-først; de slås på igjen under Actions). Upptime committer med noen minutters mellomrom, så dens egen plan stopper
+`docs/operations.md` der. Planlagte arbeidsflyter stopper etter 60 dager uten aktivitet i et offentlig repo (GitHub
+sender e-post først). Her og i `hpgt-com/competition` slår `.github/workflows/keepalive.yml` dem på igjen hver måned;
+ellers slås de på under Actions. Upptime committer med noen minutters mellomrom, så dens egen plan stopper
 aldri.
 
 **Oppsettet for Upptime:** sjekkene står i `.upptimerc.yml` i `hpgt-com/status` (endres med pull request). Den kjører
