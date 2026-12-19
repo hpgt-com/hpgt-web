@@ -4,8 +4,8 @@ name: Helsesjekk
 # Turnstile-nøkkelen (ikke testnøkkelen, som betyr at publiseringen har gått galt), at workeren svarer på /api/, at
 # www videresender og at sertifikatet ikke er nær utløp. Åpner en sak (etikett «bug») når noe er galt, kommenterer når
 # feilene endrer seg, og lukker saken når alt er i orden igjen. Kjøringen feiler så lenge noe er galt.
-# GitHub kan kjøre den litt sent, og slår av tidsplanen etter 60 dager uten commits i repoet (da sendes e-post; slå den
-# på igjen under Actions). Kjører ingen kode fra repoet og trenger ingen hemmeligheter.
+# GitHub kan kjøre den litt sent. Tidsplanen holdes i live av keepalive.yml (GitHub slår den ellers av etter 60 dager
+# uten aktivitet). Kjører ingen kode fra repoet og trenger ingen hemmeligheter.
 
 on:
   schedule:
