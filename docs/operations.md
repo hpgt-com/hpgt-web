@@ -44,7 +44,7 @@ glemt.
 | GitHub-organisasjonen `hpgt-com` | Repoene `hpgt-web`, `flying-sites`, `status`, `guidelines`, `repo-template`, `.github` og de private `form-submissions` og `operations`. Plan: GitHub Team, gratis gjennom GitHub for Nonprofits (GitHub Support-sak 4796969) | Eierne av organisasjonen (2FA påkrevd) |
 | Cloudflare-kontoen «HPGT» | Workeren `hpgt-web`, DNS for hpgt.com, Turnstile, Web Analytics | Medlemmene av kontoen |
 | Namecheap | Registrar for hpgt.com (navnetjenerne peker til Cloudflare) | Den som har tilgangen hos registraren |
-| Google Workspace | E-post på @hpgt.com (MX, SPF, DKIM og DMARC ligger i Cloudflare DNS) | Administratoren av Workspace |
+| Google Workspace | E-post på @hpgt.com (MX, SPF, DKIM, DMARC og TLS-RPT ligger i Cloudflare DNS). Gruppen `drift@hpgt.com`, med aliasene `postmaster@`, `hostmaster@`, `abuse@` og `tls-rpt@`, tar imot tekniske rapporter og henvendelser | Administratoren av Workspace |
 | platform.claude.com (Anthropic) | Oversettelse til engelsk, betalt med forhåndskjøpt kreditt | Administratorene av organisasjonen |
 | GoatCounter | Besøksstatistikk og klikkhendelser for hpgt.com (`hpgt-web`) og flysteder (`hpgt-flysteder`), én konto med to nettsteder | Brukerne av kontoen (Settings → Users) |
 | Meta Business-kontoen til HPGT (business.facebook.com) | Eier Facebook-siden HPGT, appen «HPGT Site» (App ID 179648635481376) og systembrukeren «hpgt.com» som legger ut innlegg fra nettstedet (se [Facebook-siden](#facebook-siden)) | Administratorene av Business-kontoen |
@@ -310,7 +310,9 @@ domains) på Workeren, `www` sendes videre (301) til `hpgt.com`, og `prototype` 
 `infra/hpgt.com/terraform.tfvars` i hpgt-com/operations og endres med pull request der, ikke i dashbordet.
 
 E-posten ligger hos Google og påvirkes ikke av nettstedet, men DNS-postene for den (MX, SPF, DKIM `google._domainkey`,
-DMARC) ligger i Cloudflare DNS. DMARC-rapportene går til Cloudflare (Email → DMARC Management).
+DMARC og TLS-RPT `_smtp._tls`) ligger i Cloudflare DNS. DMARC-rapportene går til Cloudflare (Email → DMARC Management).
+TLS-RPT-rapportene (feil i kryptert levering til Google) går til gruppen `drift@hpgt.com` i Google Workspace, som må
+tillate e-post fra eksterne avsendere.
 
 **DNSSEC** er på: Cloudflare signerer sonen (`dnssec = true`), og DS-posten (koblingen fra `.com` til nøkkelen hos
 Cloudflare) ligger hos registraren, Namecheap → Domain List → hpgt.com → Advanced DNS → DNSSEC. Ingenting å gjøre i det
