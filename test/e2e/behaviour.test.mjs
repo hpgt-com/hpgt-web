@@ -170,6 +170,22 @@ test("søket markerer søkeordet, også når utdraget starter med «…»", () =
   assert.deepEqual([...new Set(marked.map((m) => m.toLowerCase()))], ["heia"]);
 }));
 
+test("søket viser faste sider før gamle innlegg", async () => {
+  // Søk → adressen som skal stå først. «bli medlem» og «medlem» ga før referater fra medlemsmøter i 2012 og 2013.
+  for (const [q, first] of [["bli medlem", "/klubben/stotte/"], ["kurs", "/kurs/"], ["pp2", "/kurs/paragliding-pp2/"], ["konkurranse", "/klubben/konkurranser/"]]) {
+    await withPage(`/sok/?q=${encodeURIComponent(q)}`, {}, async (page) => {
+      const hits = page.locator("[data-search-results] a");
+      await hits.first().waitFor();
+      assert.equal(await hits.first().getAttribute("href"), first, q);
+    });
+  }
+  await withPage("/sok/?q=medlem", {}, async (page) => {
+    const meta = page.locator("[data-search-results] .search__meta");
+    await meta.first().waitFor();
+    assert.equal(await meta.first().textContent(), "Side");
+  });
+});
+
 test("søket på engelsk (/en/search/) finner den engelske versjonen", () => withPage("/en/search/?q=camilla", {}, async (page) => {
   await page.locator('[data-search-results] a[href="/en/camilla-er-forste-kvinnelige-pg-instruktor-i-klubben/"]').waitFor();
   assert.match(await page.locator("[data-search-status]").textContent(), /results?$/);
