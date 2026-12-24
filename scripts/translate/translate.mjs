@@ -41,7 +41,7 @@ const PAGES = ["kurs", "for-piloter", "tandem", "klubben", "styret", "vaer", "no
 const PAGE_FIELDS = ["title", "lead"];
 const COURSE_FIELDS = ["title", "menuTitle", "lead"];
 // Tekstfelt i front-page.json og board.json som oversettes (sti med * for lister)
-const FRONT_PAGE_FIELDS = ["kicker", "headline", "headlineLead", "paths.*.verb", "paths.*.title", "paths.*.text", "course.title", "course.text", "course.afterCourse", "course.price"];
+const FRONT_PAGE_FIELDS = ["kicker", "headline", "headlineLead", "paths.*.verb", "paths.*.title", "paths.*.text"];
 const BOARD_FIELDS = ["members.*.role", "members.*.responsibility"];
 
 // Navnene i nøklene i translations.json (og /en/oversettelser.json) fra før de engelske navnene. Ukjente navn brukes som de er.
@@ -51,7 +51,7 @@ const LEGACY = {
   file: { "front-page": "forside", board: "styret" },
   json: {
     kicker: "stikkord", headline: "slagord", headlineLead: "slagordIngress", paths: "veier", title: "tittel", text: "tekst",
-    course: "kurs", afterCourse: "etterKurs", price: "pris", members: "medlemmer", role: "rolle", responsibility: "ansvar",
+    members: "medlemmer", role: "rolle", responsibility: "ansvar",
   },
 };
 const legacy = (table, name) => LEGACY[table][name] ?? name;

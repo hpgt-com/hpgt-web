@@ -163,6 +163,13 @@ test("søket på /sok/ finner et kjent innlegg", () => withPage("/sok/", {}, asy
   assert.equal(await page.locator("[data-search-results] li").count(), 0);
 }));
 
+test("søket markerer søkeordet, også når utdraget starter med «…»", () => withPage("/sok/?q=heia", {}, async (page) => {
+  await page.locator("[data-search-results] mark").first().waitFor();
+  assert.ok(await page.locator("[data-search-results] p", { hasText: /^… / }).count() > 0, "minst ett utdrag starter med «…»");
+  const marked = await page.locator("[data-search-results] mark").allTextContents();
+  assert.deepEqual([...new Set(marked.map((m) => m.toLowerCase()))], ["heia"]);
+}));
+
 test("søket på engelsk (/en/search/) finner den engelske versjonen", () => withPage("/en/search/?q=camilla", {}, async (page) => {
   await page.locator('[data-search-results] a[href="/en/camilla-er-forste-kvinnelige-pg-instruktor-i-klubben/"]').waitFor();
   assert.match(await page.locator("[data-search-status]").textContent(), /results?$/);

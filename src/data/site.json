@@ -6,7 +6,8 @@
   "prototype": false,
   "email": {
     "chair": "leder@hpgt.com",
-    "headInstructor": "faglig.leder@hpgt.com"
+    "headInstructor": "faglig.leder@hpgt.com",
+    "courses": "kurs@hpgt.com"
   },
   "orgNumber": "996870618",
   "vipps": "967338",

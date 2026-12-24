@@ -80,13 +80,6 @@ export const link = (e: { id: string; data: { permalink?: string } }) =>
   // adressen, så det følger språket i adressen.
   (e.id.startsWith("konkurranser/") ? `/klubben/${e.id}/` : `/${e.id.split("/").pop()!.replace(/^\d{4}-\d{2}-\d{2}-/, "")}/`);
 
-/** Status for kursblokken på forsiden, regnet ut fra datoene i front-page.json ved hvert bygg. */
-export function courseStatus(k: { start: string; end: string; deadline: string }, now = new Date()) {
-  if (now > new Date(k.end)) return { label: "Gjennomført", open: false, done: true };
-  if (now > new Date(k.deadline)) return { label: "Påmeldingen er stengt", open: false, done: false };
-  return { label: "Påmelding åpen", open: true, done: false };
-}
-
 /** Siste møter og referater, med PDF-vedlegg hentet fra attachments-feltet eller fra lenker i teksten. */
 export async function getDocuments(count = 5) {
   const posts = (await getPosts()).filter((p) => p.data.categories.includes("Møter og referater"));
