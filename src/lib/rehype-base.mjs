@@ -104,6 +104,10 @@ export default function rehypeBase({ base = "/", info = imageInfo, graphic = isG
       const props = { href: src, className: ["img-zoom"] };
       if (!String(img.properties.alt || "").trim()) props.ariaLabel = LABEL[lang];
       parent.children[i] = { type: "element", tagName: "a", properties: props, children: [img] };
+    } else if (!parent.properties.ariaLabel && !textOf(parent).trim() && (parent.children || []).filter(isImg).every((i) => !String(i.properties.alt || "").trim())) {
+      // Lenken står i Markdown ([![](bilde)](adresse)): samme navn når den går til et bilde, ellers adressen
+      const href = String(parent.properties.href || "");
+      parent.properties.ariaLabel = /\.(jpe?g|png|webp|gif|avif)$/i.test(href) ? LABEL[lang] : href;
     }
   };
   const walk = (n) => {

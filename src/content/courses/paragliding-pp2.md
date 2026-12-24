@@ -39,7 +39,7 @@ Dette er et kurs som tar deg gradvis fra helt ukjent med sporten, opp til PP2-ni
 - 10 høydeturer – minimum 10 høydeturer med høyde nok til å utføre forskjellige øvelser, som 360 graders sving og firkantinnflyvning
 - Teorieksamen
 
-[Utdanningsprogrammet](https://nlf.no/siteassets/hps/dokumenter/sikkerhetssystem/rev-2.3-utdanningsprogrammet-for-paragliding.pdf)![](/media/archive/2026/04/hpgt5.jpg)
+[Utdanningsprogrammet](https://nlf.no/siteassets/hps/dokumenter/sikkerhetssystem/rev-2.3-utdanningsprogrammet-for-paragliding.pdf)![Pilot på en stein i snøen med en rød paraglider over seg i skumringen](/media/archive/2026/04/hpgt5.jpg)
 
 ### Påmelding
 

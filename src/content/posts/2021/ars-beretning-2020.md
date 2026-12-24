@@ -7,4 +7,4 @@ permalink: "/ars-beretning-2020/"
 author: "Aage"
 wp_id: 3522
 ---
-[![](/media/archive/2019/11/image.png)](/media/archive/2019/11/image.png)
+[![Årsberetning 2020: 2 kurs (høgskolen og PP2), 77 medlemmer, turer til Østerrike og Midnattsol Cup, innkjøp av elektrisk vinsj med utsjekk av instruktører, og godkjent nattflyging](/media/archive/2019/11/image.png)](/media/archive/2019/11/image.png)

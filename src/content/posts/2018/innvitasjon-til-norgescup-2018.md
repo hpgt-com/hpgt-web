@@ -9,7 +9,7 @@ wp_id: 2259
 ---
 **Innvitasjon til NorgesCup 2018**
 
-[![](/media/archive/2018/04/bilde.png)](/media/archive/2018/04/bilde.png)
+[![Paraglider høyt over snødekte fjell og en grønn dal](/media/archive/2018/04/bilde.png)](/media/archive/2018/04/bilde.png)
 
 **Paragliding (XC)**
 Ørsta Bondalseide 20-22 April 2018

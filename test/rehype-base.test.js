@@ -118,6 +118,14 @@ test("lenken rundt et bilde uten alt-tekst får et navn, på sidens språk", asy
   assert.equal(e.children[0].properties.ariaLabel, "View the image in full size");
 });
 
+test("en lenke i Markdown rundt et bilde uten alt-tekst får også et navn", async () => {
+  const linked = (href, props) => el("p", [el("a", [img("/media/land.jpg", props)], { href })]);
+  const [p, q, r] = await run([linked("/media/land.jpg", { alt: "" }), linked("https://example.com/", { alt: "" }), linked("/media/land.jpg", { alt: "Utsikt" })]);
+  assert.equal(p.children[0].properties.ariaLabel, "Vis bildet i stort format");
+  assert.equal(q.children[0].properties.ariaLabel, "https://example.com/", "går den et annet sted, er adressen navnet");
+  assert.equal(r.children[0].properties.ariaLabel, undefined, "alt-teksten er navnet");
+});
+
 test("bilde med «-half» i filnavnet får halv tekstbredde på PC", async () => {
   const [p] = await run([el("p", [img("/media/plakat-half.png", { alt: "Plakat" })])]);
   const i = p.children[0].children[0].properties;
