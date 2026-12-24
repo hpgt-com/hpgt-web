@@ -37,7 +37,7 @@ const SKIP_CATEGORIES = ["Møter og referater"];
 const POST_FIELDS = ["title", "lead"];
 // Innleggene oversettes noen om gangen, så første publisering (alle innleggene) ikke tar for lang tid
 const CONCURRENCY = 8;
-const PAGES = ["kurs", "for-piloter", "tandem", "klubben", "styret", "vaer", "notam", "flystripa", "morkeflyging", "stotte", "personvern"];
+const PAGES = ["kurs", "for-piloter", "tandem", "klubben", "bli-medlem", "styret", "vaer", "notam", "flystripa", "morkeflyging", "stotte", "personvern"];
 const PAGE_FIELDS = ["title", "lead"];
 const COURSE_FIELDS = ["title", "menuTitle", "lead"];
 // Tekstfelt i front-page.json og board.json som oversettes (sti med * for lister)

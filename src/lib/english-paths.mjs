@@ -6,6 +6,7 @@ export const ENGLISH_PATHS = {
   "/for-piloter/vaer/": "/for-pilots/weather/",
   "/for-piloter/morkeflyging/": "/for-pilots/night-flying/",
   "/for-piloter/": "/for-pilots/",
+  "/klubben/bli-medlem/": "/club/join/",
   "/klubben/styret/": "/club/board/",
   "/klubben/stotte/": "/club/support/",
   "/klubben/konkurranser/": "/club/competitions/",

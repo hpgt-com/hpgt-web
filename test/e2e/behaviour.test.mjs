@@ -172,7 +172,7 @@ test("søket markerer søkeordet, også når utdraget starter med «…»", () =
 
 test("søket viser faste sider før gamle innlegg", async () => {
   // Søk → adressen som skal stå først. «bli medlem» og «medlem» ga før referater fra medlemsmøter i 2012 og 2013.
-  for (const [q, first] of [["bli medlem", "/klubben/stotte/"], ["kurs", "/kurs/"], ["pp2", "/kurs/paragliding-pp2/"], ["konkurranse", "/klubben/konkurranser/"]]) {
+  for (const [q, first] of [["bli medlem", "/klubben/bli-medlem/"], ["kurs", "/kurs/"], ["pp2", "/kurs/paragliding-pp2/"], ["konkurranse", "/klubben/konkurranser/"]]) {
     await withPage(`/sok/?q=${encodeURIComponent(q)}`, {}, async (page) => {
       const hits = page.locator("[data-search-results] a");
       await hits.first().waitFor();
