@@ -14,7 +14,7 @@ Har du ikke fløyet før, begynner du med et [kurs](/kurs/). Lurer du på noe, s
 
 ## Hva det koster
 
-Prisen avhenger av alderen din. Du betaler forbundskontingent til NLF, seksjonsavgift for hang-, para- og speedgliding, klubbkontingent til HPGT og grunnforsikring, samlet i ett krav.
+Prisen avhenger av alderen din, og uføre har en egen, lavere pris. Du betaler forbundskontingent til NLF, seksjonsavgift for hang-, para- og speedgliding, klubbkontingent til HPGT og grunnforsikring, samlet i ett krav.
 
 **[Se dagens priser for HPGT hos NLF](https://klubber.nlf.no/klubber/klubb/harstad_hang-_og_paragliderklubb)**
 
