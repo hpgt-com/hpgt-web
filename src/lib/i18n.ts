@@ -16,6 +16,7 @@ export const T = {
     noTracking: "Ingen sporing eller informasjonskapsler.", noTrackingStats: "Ingen informasjonskapsler eller sporing. Anonym besøksstatistikk via Cloudflare og GoatCounter.", home: "Hjem", breadcrumb: "Brødsmuler", onThisPage: "På denne siden",
     lastUpdated: "Sist oppdatert", courses: "Kurs", allCourses: "Alle kurs", ourCourses: "Kursene våre", nextCourse: "Neste kurs",
     upcoming: "Kommende kurs og fagdager", noCourses: "Ingen kurs er satt opp akkurat nå. Følg med her og i Facebook-gruppa",
+    courseInterest: "Vil du ha beskjed når neste kurs er klart? Send en e-post, så setter vi deg på interesselisten:", courseInterestSubject: "Interesseliste for kurs",
     previousWas: "forrige var", fullCalendar: "Hele kalenderen", contactMe: "Kontakt meg om:", portrait: "Portrett av", board: "Styret",
     darkMode: "Mørkt tema", search: "Søk", reportError: "Meld feil på denne siden", privacy: "Personvern", serviceStatus: "Driftsstatus", showSubpages: "vis undersider",
     exploreCourses: "Utforsk kurs", flyWithUs: "Fly med oss", calendar: "Aktivitetskalender", intoTheAir: "Ut i lufta", findYourWay: "Finn din vei inn.",
@@ -26,6 +27,7 @@ export const T = {
     noTracking: "No tracking or cookies.", noTrackingStats: "No cookies or tracking. Anonymous visitor statistics via Cloudflare and GoatCounter.", home: "Home", breadcrumb: "Breadcrumb", onThisPage: "On this page",
     lastUpdated: "Last updated", courses: "Courses", allCourses: "All courses", ourCourses: "Our courses", nextCourse: "Next course",
     upcoming: "Upcoming courses and training days", noCourses: "No courses are scheduled right now. Keep an eye on this page and our Facebook group",
+    courseInterest: "Want to know when the next course is ready? Send us an email and we’ll add you to the interest list:", courseInterestSubject: "Interest list for courses",
     previousWas: "the last one was", fullCalendar: "Full calendar", contactMe: "Contact me about:", portrait: "Portrait of", board: "Board",
     darkMode: "Dark mode", search: "Search", reportError: "Report an error on this page", privacy: "Privacy", serviceStatus: "Service status", showSubpages: "show subpages",
     exploreCourses: "Explore courses", flyWithUs: "Fly with us", calendar: "Activity calendar", intoTheAir: "Into the air", findYourWay: "Find your way in.",
@@ -35,7 +37,7 @@ export const T = {
 
 // Menyene i menu.json oversatt etter norsk tekst. Mangler en, vises den norske.
 const MENU_EN: Record<string, string> = {
-  "Kurs": "Courses", "Tandem": "Tandem", "Flysteder": "Flying sites", "Arrangementer": "Events", "Nytt": "News", "Klubben": "Club",
+  "Kurs": "Courses", "Tandem": "Tandem", "Flysteder": "Flying sites", "Flyaktivitet": "Flying activity", "Arrangementer": "Events", "Nytt": "News", "Klubben": "Club",
   "Lenker og værstasjoner": "Links and weather stations", "NOTAM ved vinsjing": "NOTAM for winch towing",
   "FLARM/FANET RadioID-register": "FLARM/FANET RadioID register", "Flysteder (kart)": "Flying sites (map)",
   "Om klubben": "About the club", "For piloter": "For pilots", "Fly med oss": "Fly with us", "Vær og lenker": "Weather and links", "Flystripa": "Airstrip", "Mørkeflyging": "Night flying",
