@@ -18,7 +18,7 @@ const accent = /\p{Lu}[\u0300-\u0314\u031A]/u.test(String(title ?? "").normalize
   <div class="article__main">
     <nav class="crumbs" aria-label={t.breadcrumb}><a href={url(lang === "en" ? "/en/" : "/")}>{t.home}</a>{back && <><span>/</span><a href={back.url}>{back.label}</a></>}</nav>
     <SectionMenu />
-    {meta && <p class="post__meta">{categories?.map((k) => <><a class="cat" data-cat={slug(k)} href={localPath(lang, `/nytt/kategori/${slug(k)}/`)}>{categoryName(lang, k)}</a> · </>)}{meta}</p>}
+    {meta && <p class="post__meta">{categories?.map((k: string) => <><a class="cat" data-cat={slug(k)} href={localPath(lang, `/nytt/kategori/${slug(k)}/`)}>{categoryName(lang, k)}</a> · </>)}{meta}</p>}
     <h1 class:list={["h1", { "h1--accent": accent }]}>{title}</h1>
     {lead && <p class="lead">{lead}</p>}
     {image && <Img class="article__img" src={image} sizes="(min-width: 820px) 760px, 100vw" />}
