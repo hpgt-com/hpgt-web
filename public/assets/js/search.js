@@ -11,7 +11,8 @@
   const T = en
     ? { loading: "Loading …", none: "No results for", results: (n) => `${n} result${n === 1 ? "" : "s"}`, failed: "Search is not available right now." }
     : { loading: "Laster …", none: "Ingen treff på", results: (n) => `${n} treff`, failed: "Søket er ikke tilgjengelig akkurat nå." };
-  const norm = (s) => s.toLowerCase().normalize("NFKD").replace(/[̀-ͯ]/g, "");
+  // Må gi like mange tegn som originalen, ellers markeres feil tekst: NFD, ikke NFKD, som gjør «…» til tre tegn.
+  const norm = (s) => s.toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "");
   let index = null;
 
   const load = async () => {
@@ -19,7 +20,7 @@
     status.textContent = T.loading;
     const r = await fetch(`${base}/sok.json`);
     if (!r.ok) throw new Error(r.status);
-    index = (await r.json()).map((d) => ({ ...d, nt: norm(d.t), nx: norm(d.x) }));
+    index = (await r.json()).map((d) => ({ ...d, x: d.x.normalize("NFC") })).map((d) => ({ ...d, nt: norm(d.t), nx: norm(d.x) }));
     return index;
   };
 
