@@ -170,19 +170,6 @@ content:
       - { name: headlineLead, label: Tekst under overskriften, type: text }
       - { name: heroImage, label: Toppbilde, type: image, options: { media: images, path: public/media/pages } }
       - { name: heroImageCredit, label: Bildekreditt, type: string }
-      - name: course
-        label: Kursblokken
-        type: object
-        fields:
-          - { name: title, label: Tittel, type: string }
-          - { name: text, label: Tekst før kurset, type: text }
-          - { name: afterCourse, label: Tekst når kurset er ferdig, type: text }
-          - { name: start, label: Første kursdag, type: date }
-          - { name: end, label: Siste kursdag, type: date }
-          - { name: deadline, label: Påmeldingsfrist, type: date }
-          - { name: price, label: Pris, type: string }
-          - { name: seats, label: Plasser, type: string }
-          - { name: url, label: Lenke, type: string }
       - name: paths
         label: «Finn din vei inn»-kort
         type: object
@@ -192,32 +179,6 @@ content:
           - { name: title, label: Tittel, type: string }
           - { name: text, label: Tekst, type: text }
           - { name: url, label: Lenke, type: string }
-          - { name: image, label: Bilde, type: image, options: { media: images, path: public/media/pages } }
-      - { name: gallery, label: Bildegalleri, type: image, list: { max: 6 }, options: { media: images, path: public/media/pages } }
-      - { name: title, label: Overskrift (eldre design), type: string }
-      - { name: lead, label: Ingress, type: text }
-      - { name: image, label: Toppbilde, type: image, options: { media: images, path: public/media/pages } }
-      - { name: caption, label: Bildetekst, type: string }
-      - name: buttons
-        label: Knapper
-        type: object
-        list: { max: 2 }
-        fields: [{ name: text, label: Tekst, type: string }, { name: url, label: Lenke, type: string }]
-      - name: cards
-        label: Kort (Lær å fly, Tandem …)
-        type: object
-        list: { max: 4 }
-        fields:
-          - { name: title, label: Tittel, type: string }
-          - { name: text, label: Tekst, type: text }
-          - { name: url, label: Lenke, type: string }
-          - { name: image, label: Bilde, type: image, options: { media: images, path: public/media/pages } }
-          - { name: icon, type: string, hidden: true }
-      - name: shortcuts
-        label: Snarveier for piloter
-        type: object
-        list: true
-        fields: [{ name: text, label: Tekst, type: string }, { name: url, label: Lenke, type: string }]
 
   - name: board
     label: Styret
