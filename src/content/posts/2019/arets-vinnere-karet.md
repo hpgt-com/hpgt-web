@@ -10,4 +10,4 @@ På årets julebord ble det annonsert vinnere i foto video konkurransen 2019. k�
 
  [https://hpgt.com/konkurranse-2019/](/klubben/konkurranser/2019/)
 
-![](/media/archive/2017/03/HAFK_mainlogo_sort-bakgrund.png)![](/media/archive/2019/11/image.png)
+![Logoen til Harstad Fotoklubb](/media/archive/2017/03/HAFK_mainlogo_sort-bakgrund.png)![Årsberetning 2020: 2 kurs (høgskolen og PP2), 77 medlemmer, turer til Østerrike og Midnattsol Cup, innkjøp av elektrisk vinsj med utsjekk av instruktører, og godkjent nattflyging](/media/archive/2019/11/image.png)

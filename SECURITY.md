@@ -18,8 +18,8 @@ Rapporten kan skrives på norsk eller engelsk.
   stopper merge).
 - Actions er låst til commit-SHA og oppdateres månedlig av Dependabot, med en ventetid på 7 dager (30 for hovedversjoner
   der økosystemet støtter det). Patch- og minor-oppdateringer av Actions og npm-pakker (også Wrangler) merges automatisk
-  når alle påkrevde sjekker er grønne (`dependabot-automerge.yml`). npm merges med et token fra GitHub-appen «HPGT Web
-  Dependabot», så merge starter publiseringen. Nøkkelen ligger i miljøet `automerge`, som bare tillater `main`.
+  når alle påkrevde sjekker er grønne (`dependabot-automerge.yml`). npm merges med et token fra GitHub-appen «HPGT
+  Automation», så merge starter publiseringen. Nøkkelen ligger i miljøet `automerge`, som bare tillater `main`.
   Major-oppdateringer merges for hånd.
 - Arbeidsflyter har bare lesetilgang som standard, og jobber ber om mer bare når de trenger det.
   `persist-credentials: false` på hver checkout.

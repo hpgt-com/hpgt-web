@@ -15,7 +15,7 @@ updated: "2026-06-18"
 
 ## Legg til eller oppdater din ID
 
-Bruk [skjemaet nederst på siden](#meld-inn). Finn ID-en din i tabellen under først.
+Bruk [skjemaet nederst på siden](#meld-inn). Finn ID-en din i tabellen over først.
 
 ## Hvordan finne din RadioID
 

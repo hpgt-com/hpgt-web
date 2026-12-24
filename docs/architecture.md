@@ -229,13 +229,15 @@ Detaljer: [SECURITY.md](../SECURITY.md).
 ## Testene
 
 Alle kjører i jobben `build` i `pr-check.yml` for hver pull request, og lokalt med kommandoene i
-[AGENTS.md](../AGENTS.md#kommandoer). Ingen av dem trenger nett.
+[AGENTS.md](../AGENTS.md#kommandoer). Bare signaturkontrollen trenger nett.
 
 | Test | Hva |
 |---|---|
 | `npm test` (`test/*.test.js`) | Enhetstester for `worker/` og overskriftene i Markdown (`src/lib/rehype-base.mjs`), uten nettleser |
 | `node scripts/check-links.mjs` | Interne lenker og bilder i `dist/`, også adressene i `srcset` |
-| `node scripts/check-accessibility.mjs` | axe i lys og mørk visning |
+| `npm run check` | Typesjekk av `src/` (`astro check`, oppsettet står i `tsconfig.json`) |
+| `node scripts/audit-signatures.mjs` | Signaturene og attestasjonene til npm-pakkene. Trenger nett |
+| `node scripts/check-accessibility.mjs` | axe på alle sidene i lys og mørk visning |
 | `npm run check:budget` | Ytelsesbudsjettet per side |
 | `npm run test:e2e` (`test/e2e/*.test.mjs`) | Ende-til-ende i Chromium mot den bygde siden |
 | `wrangler deploy --dry-run` (fra `deploy/`) | Workeren og `dist/` pakkes av samme Wrangler som publiseringen, uten å publisere |

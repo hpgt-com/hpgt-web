@@ -33,4 +33,4 @@ Med vennlig hilsen
 | --- | --- |
 |  | **Magnus Leonhardsen**anlegg- og utdanningskonsulent [www.idrett.no/troms](http://www.idrett.no/troms) |
 
-[![](/media/archive/2018/04/KA-kurs-Harstad-april-2018.jpg)](/media/archive/2018/04/KA-kurs-Harstad-april-2018.jpg)
+[![Plakat for kurs i KlubbAdmin tirsdag 24. april kl. 18.00–21.00 i Stagneshallen i Harstad, gratis, påmelding på e-post innen 20. april](/media/archive/2018/04/KA-kurs-Harstad-april-2018.jpg)](/media/archive/2018/04/KA-kurs-Harstad-april-2018.jpg)

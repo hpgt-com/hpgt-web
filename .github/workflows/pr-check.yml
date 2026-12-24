@@ -32,11 +32,18 @@ jobs:
       # --ignore-scripts: ingen pakke får kjøre installasjonsskript (ingen av avhengighetene trenger det).
       - run: npm ci --ignore-scripts
 
+      # Pakkene som er installert, er signert av npm-registeret, og attestasjonene stemmer. Prøver igjen når registeret
+      # svarer feil et øyeblikk. Kjøres også i deploy/ og scripts/translate/ under.
+      - run: node scripts/audit-signatures.mjs
+
       # Validerer alt innhold mot skjemaene i src/content.config.ts og bygger alle sidene.
       # Engelske sider bygges fra de publiserte oversettelsene (ingen nøkkel her, ingenting oversettes).
       - run: npm run build
         env:
           OVERSETT_FORRIGE: https://hpgt.com/en/oversettelser.json
+
+      # Typesjekk av sidene, komponentene og src/lib (astro check). Etter bygget, som lager typene for innholdet.
+      - run: npm run check
 
       # Workeren for RadioID-skjemaet skal i det minste være gyldig JavaScript.
       - run: node --check worker/index.js
@@ -46,6 +53,8 @@ jobs:
       # ikke i publiseringen etter merge. Derfor kan Dependabot-oppdateringer av Wrangler merges automatisk.
       - run: npm ci --ignore-scripts
         working-directory: deploy
+      - run: node ../scripts/audit-signatures.mjs
+        working-directory: deploy
       - name: Workeren pakkes av wrangler
         run: deploy/node_modules/.bin/wrangler deploy --dry-run --config wrangler.jsonc --outdir "$RUNNER_TEMP/worker"
         env:
@@ -54,6 +63,8 @@ jobs:
       # Anthropic-SDK-en (scripts/translate) brukes bare ved publisering, med innlogging. Her lastes den og startes uten
       # nøkkel og uten nett, så en oppdatering som ikke kan importeres eller ikke kan lage en klient, stopper her.
       - run: npm ci --ignore-scripts
+        working-directory: scripts/translate
+      - run: node ../audit-signatures.mjs
         working-directory: scripts/translate
       - name: Anthropic-SDK-en kan lastes
         working-directory: scripts/translate
@@ -66,7 +77,7 @@ jobs:
       # Alle interne lenker og bilder i den bygde siden peker til noe som finnes.
       - run: node scripts/check-links.mjs
 
-      # Tilgjengelighet (axe-core) på et utvalg sider i lys og mørk modus, som på flysteder.hpgt.com. Bruker Chrome som
+      # Tilgjengelighet (axe-core) på alle sidene i lys og mørk modus, som på flysteder.hpgt.com. Bruker Chrome som
       # allerede er installert på GitHubs runnere, så ingen nettleser lastes ned. Kontrast og etiketter stopper her.
       - run: node scripts/check-accessibility.mjs
         env:

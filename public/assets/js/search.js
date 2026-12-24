@@ -1,5 +1,6 @@
 // Søk på /sok/ (og /en/search/). Henter søkeindeksen (/sok.json) én gang og søker i nettleseren.
-// Alle ord må finnes; treff i tittelen teller mest. Resultatene bygges med DOM (textContent), ikke HTML-strenger.
+// Alle ord må finnes. Treff i tittelen teller mest, faste sider teller mer enn innlegg, og gamle innlegg teller mindre
+// (score). Resultatene bygges med DOM (textContent), ikke HTML-strenger.
 (() => {
   const form = document.querySelector("[data-search]");
   if (!form) return;
@@ -14,6 +15,24 @@
   // Må gi like mange tegn som originalen, ellers markeres feil tekst: NFD, ikke NFKD, som gjør «…» til tre tegn.
   const norm = (s) => s.toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "");
   let index = null;
+
+  // Hvor godt en side passer. Faste sider og kurs har ingen dato (d) og får et tillegg, og innlegg eldre enn tre år
+  // teller mindre, så «bli medlem» ikke gir medlemsmøter fra 2012 øverst. Gamle innlegg finnes fortsatt lenger ned.
+  const OLD = 3 * 365 * 24 * 3600 * 1000;
+  const score = (d, words) => {
+    const page = !d.d;
+    const old = !page && Date.now() - Date.parse(d.d) > OLD;
+    const phrase = words.join(" ");
+    let p = page ? 4 : 0;
+    for (const o of words) {
+      if (d.nt.includes(o)) p += old ? 6 : 10;
+      p += Math.min(d.nx.split(o).length - 1, old ? 1 : 4); // antall treff i teksten
+    }
+    if (page && d.nt.startsWith(phrase)) p += 3; // «konkurranse»: siden Konkurranser før hvert enkelt år
+    if (words.length > 1 && (d.nt.includes(phrase) || d.nx.includes(phrase))) p += 6; // ordene står etter hverandre
+    if (en && d.s === "en") p += 20; // engelske sider først på engelsk
+    return p;
+  };
 
   const load = async () => {
     if (index) return index;
@@ -58,11 +77,7 @@
       .filter((d) => (en ? true : d.s === "nb"))
       .map((d) => {
         if (!words.every((o) => d.nt.includes(o) || d.nx.includes(o))) return null;
-        // Treff i tittelen først, deretter nyeste; antall treff i teksten teller bare litt
-        let p = 0;
-        for (const o of words) { if (d.nt.includes(o)) p += 10; if (d.nx.includes(o)) p += 1; }
-        if (en && d.s === "en") p += 3; // engelske sider først på engelsk
-        return { d, p };
+        return { d, p: score(d, words) };
       })
       .filter(Boolean)
       .sort((a, b) => b.p - a.p || (b.d.d || "").localeCompare(a.d.d || ""))

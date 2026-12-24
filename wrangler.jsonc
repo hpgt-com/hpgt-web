@@ -25,15 +25,15 @@
     "TURNSTILE_HOSTNAME": "hpgt.com"
   },
   // Skjemaene: maks 3 innsendinger per minutt per IP-adresse. CSP-rapportene: maks 30 per minutt, telt under en hash av
-  // adressen. Hver grense har sin egen namespace_id i kontoen HPGT (1002 brukes av datatjenesten for flysteder).
+  // adressen. Hver grense har sin egen namespace_id i kontoen HPGT (1002 og 1003 brukes av datatjenesten for flysteder).
   "ratelimits": [
     { "name": "RATE_LIMIT", "namespace_id": "1001", "simple": { "limit": 3, "period": 60 } },
-    { "name": "CSP_LIMIT", "namespace_id": "1003", "simple": { "limit": 30, "period": 60 } }
+    { "name": "CSP_LIMIT", "namespace_id": "1004", "simple": { "limit": 30, "period": 60 } }
   ],
-  // Workers Logs: én logglinje per kall til workeren (bare /api/*, skjemaene): tid, adresse, statuskode, varighet og
-  // feil, med metadata om forespørselen (bl.a. IP og land). Lagres i inntil 7 dager hos Cloudflare
-  // (Observability Free: aldri betalt, logging stopper for dagen ved grensen på 0,5 GB). Innholdet i skjemaene
-  // logges ikke (workeren skriver ingenting med console.log). Ses under Workers & Pages → hpgt-web → Observability.
-  // Bare Workerens egne linjer (console.log), uten Cloudflares logg per kall, som tar med IP-adresse og nettleser.
+  // Workers Logs: bare Workerens egne linjer (console.log i worker/): hvilket skjema og statuskode, feil fra GitHub og
+  // CSP-rapporter. Cloudflares logg per kall (invocation_logs), som tar med IP-adresse og nettleser, er av, og innholdet
+  // i skjemaene logges aldri. Personvernsiden (src/content/pages/personvern.md) lover dette, så de endres sammen.
+  // Lagres i inntil 7 dager hos Cloudflare (Observability Free: aldri betalt, logging stopper for dagen ved grensen på
+  // 0,5 GB). Ses under Workers & Pages → hpgt-web → Observability.
   "observability": { "enabled": true, "head_sampling_rate": 1, "logs": { "invocation_logs": false } }
 }

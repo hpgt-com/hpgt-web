@@ -14,4 +14,4 @@ Søknad og svar[finner dere her](/media/archive/2016/12/Søknad.og_.Dispensasjon
 Men kort versionen er som vanlig ja. Bra jobbet av faglig leder dette.
 NB! Det er viktig at alle følger reglene slik at vi også neste gang får bruke sollifjellet alpinsenter for alt det er verdt.
 
-[![](/media/archive/2016/12/disp.png)](/media/archive/2016/12/disp.png)
+[![Vilkårene i dispensasjonen: ansvarlig pilot til stede, flyging i regi av NLF og klubben, maks høyde lik starthøyden, strobelys og hodelykt, belyst landing og vindindikator, tillatelse fra lokal lufttrafikktjeneste og NOTAM før flyging](/media/archive/2016/12/disp.png)](/media/archive/2016/12/disp.png)
