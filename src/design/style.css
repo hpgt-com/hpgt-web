@@ -32,7 +32,9 @@ a:focus-visible, button:focus-visible { outline: 3px solid var(--sky); outline-o
 .eyebrow--light { color: #9fd3f5; }
 .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--sun); }
 .h1, .h2, .h3, .hero__title { font-family: var(--display); font-weight: 800; letter-spacing: -.045em; line-height: .95; margin: 0; text-wrap: balance; }
-.h1 { font-size: clamp(2.4rem, 6vw, 3.8rem); margin-bottom: 14px; }
+.h1 { font-size: clamp(2.4rem, 6vw, 3.8rem); margin-bottom: 14px; overflow-wrap: break-word; }
+/* Lange ord i titler («videokonkurransen») får plass på de smaleste skjermene */
+@media (max-width: 360px) { .h1 { font-size: 2rem; } }
 .h2 { font-size: clamp(2rem, 4.5vw, 2.9rem); }
 .h3 { font-size: 1.6rem; margin: 36px 0 12px; }
 .btn { display: inline-flex; align-items: center; gap: 10px; padding: 11px 16px; border-radius: 4px; background: var(--btn-bg); color: var(--on-sel); font-weight: 700; text-decoration: none; border: 1.5px solid var(--btn-bg); }
@@ -307,7 +309,9 @@ span.default-image { display: flex; flex-direction: column; align-items: center;
   .toc--side { display: block; position: sticky; top: 24px; align-self: start; margin-top: 52px; max-height: calc(100vh - 48px); overflow-y: auto; }
   .toc--mobile { display: none; }
 }
-.prose { font-size: 1.04rem; }
+.prose { font-size: 1.04rem; overflow-wrap: break-word; }
+/* Lange nettadresser som lenketekst brytes, så siden ikke blir bredere enn skjermen på mobil */
+.prose a { overflow-wrap: anywhere; }
 .prose h2 { font-weight: 800; letter-spacing: -.035em; font-size: 1.8rem; line-height: 1.1; margin: 1.6em 0 .4em; }
 .prose h3 { font-weight: 800; letter-spacing: -.03em; font-size: 1.35rem; margin: 1.4em 0 .3em; }
 .prose img { margin: 14px 0; }
