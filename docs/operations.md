@@ -325,6 +325,8 @@ signaturene, til det er rettet opp.
 
 ## Sikkerhetskopi
 
-Alt innhold og all kode ligger i Git, med hele historikken, og er også klonet lokalt hos administratorene. Det finnes
-ingen database. Hemmelighetene ligger ikke i Git: de skal ikke ligge andre steder enn der tabellen over sier, og ved
+Alt innhold og all kode ligger i Git, med hele historikken, og er også klonet lokalt hos administratorene. Hver søndag
+kopieres historikken i tillegg, kryptert, til en lagringstjeneste utenfor GitHub, og kopien prøves ved å gjenopprette
+den. Jobben og fremgangsmåten for gjenoppretting står i hpgt-com/operations (README «Sikkerhetskopi av repoene»).
+Skjemainnsendingene er ikke med, fordi de skal kunne slettes. Det finnes ingen database. Hemmelighetene ligger ikke i Git: de skal ikke ligge andre steder enn der tabellen over sier, og ved
 behov lages nye i stedet.
