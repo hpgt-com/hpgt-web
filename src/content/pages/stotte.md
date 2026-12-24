@@ -14,7 +14,7 @@ Pengene klubben får inn, går til kurs, utstyr, flysteder og sosiale treff. Du 
 
 ## Bli medlem
 
-Meld deg inn som medlem eller støttemedlem [via Min idrett](http://minidrett.no).
+Som medlem eller støttemedlem bidrar du med klubbkontingenten. [Slik melder du deg inn](/klubben/bli-medlem/).
 
 ## Grasrotandelen
 

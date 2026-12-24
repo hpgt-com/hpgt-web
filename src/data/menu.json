@@ -84,6 +84,10 @@
       "first": "Om klubben",
       "pages": [
         {
+          "text": "Bli medlem",
+          "url": "/klubben/bli-medlem/"
+        },
+        {
           "text": "Styret og roller",
           "url": "/klubben/styret/"
         },
