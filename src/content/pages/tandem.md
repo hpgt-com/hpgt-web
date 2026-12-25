@@ -11,7 +11,7 @@ Har du lyst til å se Harstad-området fra lufta? Bli med en av pilotene våre p
 
 ## Greit å vite før du ringer
 
-- **Vi går som regel opp.** Regn med en tur opp et fjell før dere kan fly. Ved start og landing må du kunne løpe noen skritt.
+- **Du må nok gå opp et fjell.** Ved start og landing må du også kunne løpe noen skritt.
 - **Været bestemmer.** Noen ganger må vi flytte eller avlyse på kort varsel, så ha gjerne flere dager å velge mellom.
 - **Kle deg som til en fjelltur.** Ta med varme, vindtette klær, hansker og gode sko. Piloten har med hjelm og resten av utstyret.
 - **Fortell litt om deg selv.** Piloten må vite høyden og vekten din, og om du har sykdommer eller skader.
