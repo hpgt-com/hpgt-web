@@ -1,6 +1,6 @@
 ---
 title: Tandem
-updated: 2026-12-24
+updated: 2026-12-25
 permalink: /tandem/
 ---
 Bli med en av de flinke pilotene våre på en flytur over Harstad-området. Du trenger ingen erfaring.
@@ -13,7 +13,7 @@ Bli med en av de flinke pilotene våre på en flytur over Harstad-området. Du t
 
 - **Tid og sted** avtaler du med piloten. Spør også hvor lang tid du bør sette av.
 - **Været bestemmer.** Turen kan bli flyttet eller avlyst på kort varsel.
-- **Du må kunne løpe** noen skritt ved start og landing.
+- **Du må sannsynligvis gå opp et fjell** til start, og kunne løpe noen skritt ved start og landing.
 - **Si fra til piloten** om høyde og vekt, og om sykdommer eller skader.
 - **Kle deg varmt og vindtett**, med hansker og stødige sko. Piloten har med hjelm og flyutstyr.
 - **Alle signerer en egenerklæring** før turen. Er du under 18 år, må begge foresatte signere.
