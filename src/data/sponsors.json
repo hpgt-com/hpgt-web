@@ -20,6 +20,27 @@
       "url": "https://www.stodeus.com/",
       "from": "2027-01-01",
       "until": "2027-12-31"
+    },
+    {
+      "name": "Cross Country",
+      "logo": "/media/sponsors/cross-country.png",
+      "url": "https://xcmag.com/",
+      "from": "2027-01-01",
+      "until": "2027-12-31"
+    },
+    {
+      "name": "VÅG Havbadstue",
+      "logo": "/media/sponsors/vaag-havbadstue.png",
+      "url": "https://vaaghavbadstue.no/",
+      "from": "2027-01-01",
+      "until": "2027-12-31"
+    },
+    {
+      "name": "Madsen Luftsport",
+      "logo": "/media/sponsors/madsen-luftsport.png",
+      "url": "https://madsenluftsport.no/",
+      "from": "2027-01-01",
+      "until": "2027-12-31"
     }
   ]
 }
