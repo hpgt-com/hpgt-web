@@ -3,7 +3,7 @@ title: "Økonomisk støtte"
 lead: "Fire enkle måter å støtte klubben økonomisk på."
 permalink: "/klubben/stotte/"
 wp_id: 298
-updated: "2026-11-26"
+updated: "2027-01-01"
 ---
 Pengene klubben får inn, går til kurs, utstyr, flysteder og sosiale treff. Du kan støtte oss på disse måtene:
 
