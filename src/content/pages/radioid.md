@@ -3,7 +3,7 @@ title: "FLARM- og FANET RadioID-register"
 permalink: "/for-piloter/radioid/"
 template: "radioid"
 lead: "Oversikt over RadioID-er for aktive piloter i klubben. Brukes til å sette opp buddy-lister i varioer som støtter FANET/FLARM, slik at du ser medpiloter i lufta."
-updated: "2026-06-18"
+updated: "2026-12-24"
 ---
 **Hva er RadioID?** En unik ID som varioen din sender via FANET/FLARM. Den gjør at andre piloter kan se deg på skjermen.
 

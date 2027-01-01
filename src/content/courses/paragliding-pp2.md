@@ -5,7 +5,7 @@ lead: "Fra første øvelse på bakken til selvstendig flyging fra fjelltopper. H
 image: "/media/archive/2019/01/20190803_175328.jpg"
 courseType: "Kurs / PP2"
 menuOrder: 10
-updated: "2026-04-19"
+updated: "2026-12-24"
 ---
 Dette er et kurs som tar deg gradvis fra helt ukjent med sporten, opp til PP2-nivå, der du kan fly fra fjelltopper. Etter kurset vil du innlemmes i- og følges opp av lokal paragliderklubb for å sikre deg videre utvikling og progresjon. Siden aktiviteten er væravhengig, og man ikke er garantert å fullføre kurset i løpet av kursperioden, vil man bli fulgt opp av klubben i etterkant for å fullføre kurset – selvfølgelig helt kostnadsfritt.
 
