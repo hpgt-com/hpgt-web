@@ -4,7 +4,7 @@ permalink: "/kurs/"
 template: "kurs"
 lead: "Klubben holder grunnkurs i paragliding (PP2), og har også hatt grunnkurs i speedgliding (SPG2). Vi har instruktør til paramotor (PPG3), og fagdager som nødskjermpakking og vingesjekk legges ut i kalenderen."
 wp_id: 10717
-updated: "2026-04-19"
+updated: "2026-12-24"
 ---
 Kursene følger NLFs utdanningsprogrammer. Velg et kurs i menyen over for pris, krav, innhold og påmelding.
 

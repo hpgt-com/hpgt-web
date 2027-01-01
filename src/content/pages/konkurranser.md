@@ -4,6 +4,6 @@ lead: "Foto- og videokonkurransene klubben har arrangert, med vinnere, bildebidr
 permalink: "/klubben/konkurranser/"
 template: "konkurranser"
 wp_id: 1890
-updated: "2026-11-16"
+updated: "2027-01-01"
 ---
 Cuper og stevner som medlemmene deltar i, finner du under [Arrangementer](/arrangementer/) og [Nytt](/nytt/kategori/konkurranser/).
