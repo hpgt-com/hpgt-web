@@ -21,16 +21,18 @@ const PAGES = ["/", "/en/", "/kurs/", "/nytt/", "/arrangementer/", "/for-piloter
 // Per side: bytes per type (KB, ukomprimert), forespørsler, DOM-noder og CLS, omtrent 20 % over det sidene bruker
 // i PR-sjekken. Bildene inkluderer favicon.ico og apple-touch-icon.png.
 // Forsiden og kurssidene har store toppbilder, og /nytt/ lister alle innlegg. En type som mangler, sjekkes ikke.
+// Sponsorstripen «Støttet av» (fra 01.01.2027, sju logoer) legger til ca. 1 KB HTML, ca. 30 noder og én forespørsel
+// per logo på korte sider der stripen er synlig med en gang (lazy loading). Budsjettene for /kurs/ og innlegget er hevet for den.
 // /nytt/: hvert kort har srcset (beslutning 0008), ca. 30 KB ukomprimert, men bare ca. 2 KB komprimert over nettet.
 const COMMON = { css: 50, js: 35, font: 75, data: 10, cls: 0.05 };
 const BUDGET = {
   "/": { ...COMMON, html: 35, image: 1000, requests: 24, nodes: 650 },
   "/en/": { ...COMMON, html: 35, image: 1000, requests: 24, nodes: 650 },
-  "/kurs/": { ...COMMON, html: 16, image: 1150, requests: 26, nodes: 250 },
+  "/kurs/": { ...COMMON, html: 20, image: 1150, requests: 30, nodes: 300 },
   "/nytt/": { ...COMMON, html: 165, image: 200, requests: 22, nodes: 2500 },
   "/arrangementer/": { ...COMMON, html: 35, image: 200, requests: 22, nodes: 650 },
   "/for-piloter/radioid/": { ...COMMON, html: 20, image: 200, requests: 22, nodes: 400 },
-  "/hpgt-com-har-fatt-en-makeover/": { ...COMMON, html: 16, image: 340, requests: 22, nodes: 260 },
+  "/hpgt-com-har-fatt-en-makeover/": { ...COMMON, html: 20, image: 340, requests: 32, nodes: 315 },
 };
 const KINDS = { document: "html", stylesheet: "css", script: "js", font: "font", image: "image", fetch: "data", xhr: "data", manifest: "data", other: "data" };
 const TYPES = { ".html": "text/html; charset=utf-8", ".css": "text/css", ".js": "text/javascript", ".json": "application/json",
