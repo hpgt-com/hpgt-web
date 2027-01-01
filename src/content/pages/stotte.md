@@ -48,4 +48,4 @@ Mer om ordningen finner du hos [Vipps](https://vipps.no/t%C3%A6ppforlaget).
 
 ## Kraft til idretten
 
-Med Idrettsstrøm fra [Kraft til idretten](https://www.krafttilidretten.no/referral/harstad-hang-og-paragliderklubb/6798/0e092d7f-b207-4ab0-941b-2259a9b30487) går 1 øre til klubben for hver kilowattime du bruker. Strømavtalen leveres av Kraftriket, Polar Kraft eller Smart Energi, og gjelder både privatkunder og bedrifter. Bestill via lenken, så havner støtten hos oss.
+Med Idrettsstrøm fra [Kraft til idretten](https://www.krafttilidretten.no/club/996870618) går 1 øre til klubben for hver kilowattime du bruker. Strømavtalen leveres av Kraftriket, Polar Kraft eller Smart Energi, og gjelder både privatkunder og bedrifter. Bestill via lenken, så havner støtten hos oss.
